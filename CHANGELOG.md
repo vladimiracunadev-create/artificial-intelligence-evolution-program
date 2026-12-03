@@ -19,7 +19,7 @@ Este proyecto sigue Versionado Semántico y conserva hechos históricos.
 - Los conteos que aparecen en cada entrada son los de **esa** versión. Para el
   estado actual, mira el [roadmap](ROADMAP.md) o ejecuta `ai-evolution validate`.
 
-## Sin publicar
+## 0.19.0 — 2026-12-03
 
 ### Spread en puntos básicos y refinanciamiento
 

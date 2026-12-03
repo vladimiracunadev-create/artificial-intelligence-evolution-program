@@ -8,7 +8,7 @@
 
 | Superficie | Verdad verificable |
 |---|---|
-| Versión | **0.18.0** (`pyproject.toml`, sincronizada en los cinco manifests) |
+| Versión | **0.19.0** (`pyproject.toml`, sincronizada en los cinco manifests) |
 | Programa | 15 partes · 184 clases · 552 notebooks de clase |
 | Eje de papers | 148 fichas · 156 notebooks · 148 motores · 5 anexos · 148 PDFs |
 | Motores didácticos | 32 de clases + 148 de papers |
