@@ -236,6 +236,61 @@ El resultado tarda cinco años; se necesitan señales adelantadas como cambios e
 
 </details>
 
+## 💱 Ampliación spread: cambio de régimen, datos incompletos y selección
+
+Ejercicio con spreads **sintéticos**; no son cotizaciones ni pronósticos de ningún país.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Con el mismo azar, el panel sin cambio de régimen permite medir cuánto de la degradación se debe al cambio simulado. También se prueba qué ocurre si faltan datos o si el entrenamiento omite los episodios altos.
+
+### Explicación matemática
+
+```text
+Δ MAE = MAE_con_cambio − MAE_sin_cambio
+```
+
+### Ejemplo básico
+
+MAE 33 pb sin cambio y 77 pb con cambio: Δ = 44 pb.
+
+### Ejemplo profesional
+
+Entrenar sin los spreads más altos empeora el MAE de prueba (76,8 a 81,6 pb) y el sesgo.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import spread_risk as sr
+from ai_evolution.labs import run_lab
+
+r = run_lab('risk_spread', seed=45)['result']
+s = r['sensibilidad_al_regimen_h4']
+assert s['con_cambio']['mae_lineal_pb'] > s['sin_cambio']['mae_lineal_pb']
+print(s)
+print(r['datos_defectuosos_h4'])
+```
+
+### Interpretación de métricas
+
+La imputación casi no cambia el error aquí porque la ausencia es aleatoria; no vale para ausencias ligadas a crisis.
+
+### Riesgos de uso
+
+Concluir que los datos faltantes son inocuos en general.
+
+### Evaluación y solución
+
+¿Qué sesgo introduce entrenar solo con periodos tranquilos?
+
+<details><summary>Solución</summary>
+
+El modelo subestima los spreads altos: nunca vio cómo se comportan.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash

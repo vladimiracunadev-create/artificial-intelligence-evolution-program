@@ -279,6 +279,64 @@ El reordenamiento solo impone monotonía entre cuantiles; la cobertura fuera de 
 
 </details>
 
+## 💱 Ampliación spread: predecir un spread en puntos básicos
+
+Ejercicio con spreads **sintéticos**; no son cotizaciones ni pronósticos de ningún país.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+El objetivo es el spread futuro en **puntos básicos** (100 pb = 1 punto porcentual). Los datos son sintéticos. Se modela el cambio logarítmico para que la predicción nunca sea negativa; una regresión lineal usa once variables, una de ellas **estimada** (cola del crecimiento), no observada.
+
+### Explicación matemática
+
+```text
+y = ln(s_{t+h} / s_t) = β·x_t + e
+ŝ_{t+h} = s_t · exp(β̂·x_t)
+tasa = referencia + s / 10 000
+```
+
+### Ejemplo básico
+
+Con s_t = 200 pb y cambio logarítmico predicho 0,10: 200·e^0,10 = 221 pb.
+
+### Ejemplo profesional
+
+A un trimestre (semilla 45) la regresión lineal tiene MAE de prueba 25,7 pb frente a 30,7 de la persistencia.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import spread_risk as sr
+from ai_evolution.labs import run_lab
+
+import math
+assert round(200 * math.exp(0.10)) == 221
+assert abs(sr.total_rate(0.04, 250) - 0.065) < 1e-12
+r = run_lab('risk_spread', seed=45)['result']['horizontes']['1']
+for nombre, m in r['modelos'].items():
+    print(nombre, m['validacion']['mae_pb'], m['prueba']['mae_pb'])
+```
+
+### Interpretación de métricas
+
+MAE y RMSE están en pb; el sesgo negativo indica que el modelo se queda corto.
+
+### Riesgos de uso
+
+La media de un cambio logarítmico no es la media del spread; la cifra se comporta como un centro, no como un valor esperado exacto.
+
+### Evaluación y solución
+
+¿Por qué el índice `spread` del experimento A no sirve como spread en pb?
+
+<details><summary>Solución</summary>
+
+Es un índice sin unidades de mercado; convertirlo en pb sería inventar una escala.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash

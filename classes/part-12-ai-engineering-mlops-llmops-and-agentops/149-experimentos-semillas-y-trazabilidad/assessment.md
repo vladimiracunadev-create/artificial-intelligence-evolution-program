@@ -9,6 +9,13 @@
 4. Identifica una afirmación permitida y una afirmación exagerada sobre el resultado.
 5. Propón una prueba negativa o un caso límite.
 
+## 💱 Predicción de spread (datos sintéticos)
+
+- ¿Qué campo distingue el escenario supuesto de la predicción del modelo?
+- Ejecuta el código de la ampliación y justifica una conclusión que no exceda los datos.
+
+La solución de referencia está en `notebook_solution.ipynb` y en el README.
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

@@ -292,6 +292,62 @@ No se puede deducir: DaR es un cuantil de deuda/PIB. Una probabilidad de crisis 
 
 </details>
 
+## 💱 Ampliación spread: calibración, extremos y escenario de refinanciamiento
+
+Ejercicio con spreads **sintéticos**; no son cotizaciones ni pronósticos de ningún país.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Un intervalo nominal 90 % debe contener cerca de 90 % de los resultados fuera de muestra. El error en valores extremos se informa aparte. Los intereses de un escenario son **aritmética** sobre supuestos, no una predicción.
+
+### Explicación matemática
+
+```text
+cobertura = (1/n)·Σ 1[bajo ≤ y ≤ alto]
+interés = monto_refinanciado · (referencia + pb / 10 000)
+```
+
+### Ejemplo básico
+
+US$6.000 millones, referencia 4 % y spread 250 pb: 6000 · 0,065 = US$390 millones al año.
+
+### Ejemplo profesional
+
+A cuatro trimestres la cobertura de prueba es 0,65 y a doce 0,30, muy por debajo de 0,90.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import spread_risk as sr
+from ai_evolution.labs import run_lab
+
+años = sr.refinancing_scenario([250, 400, 600])  # spreads SUPUESTOS
+assert años[0]['intereses_musd'] == 390.0
+print(años)
+for h, b in run_lab('risk_spread', seed=45)['result']['horizontes'].items():
+    print(h, b['intervalo_90']['prueba'])
+```
+
+### Interpretación de métricas
+
+Una cobertura baja con intervalos anchos indica sesgo, no solo dispersión.
+
+### Riesgos de uso
+
+Presentar intereses con spreads inventados como si fueran un pronóstico.
+
+### Evaluación y solución
+
+Si el mercado solo refinancia 50 %, ¿sobre qué monto calculas intereses y qué pasa con el resto?
+
+<details><summary>Solución</summary>
+
+Sobre el 50 % refinanciado; el resto es una brecha de financiamiento que hay que declarar, no interés cero sin consecuencias.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash

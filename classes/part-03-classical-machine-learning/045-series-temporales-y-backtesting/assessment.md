@@ -21,6 +21,13 @@
 
 La solución de referencia está en `notebook_solution.ipynb` y en el README.
 
+## 💱 Predicción de spread (datos sintéticos)
+
+- ¿Por qué el ejemplo de US$6.000 millones no da spreads predichos para los años 4 y 5?
+- Ejecuta el código de la ampliación y justifica una conclusión que no exceda los datos.
+
+La solución de referencia está en `notebook_solution.ipynb` y en el README.
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

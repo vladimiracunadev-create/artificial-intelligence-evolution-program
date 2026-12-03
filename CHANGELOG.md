@@ -19,6 +19,14 @@ Este proyecto sigue Versionado Semántico y conserva hechos históricos.
 - Los conteos que aparecen en cada entrada son los de **esa** versión. Para el
   estado actual, mira el [roadmap](ROADMAP.md) o ejecuta `ai-evolution validate`.
 
+## Sin publicar
+
+### Spread en puntos básicos y refinanciamiento
+
+- Experimento `risk_spread` (módulo `spread_risk.py`) con spreads sintéticos, siete modelos,
+  cuatro horizontes, abstención y un escenario de US$6.000 millones que separa predicción,
+  supuesto y cálculo. Ampliaciones en las clases 038, 041, 045, 047, 149, 154, 167 y 169.
+
 ## 0.18.0 — 2026-12-03
 
 ### Debt-at-Risk: predicción distribucional

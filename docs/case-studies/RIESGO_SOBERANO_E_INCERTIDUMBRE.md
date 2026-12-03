@@ -262,6 +262,108 @@ No hay efectos fijos, densidad completa, inferencia sobre diferencias de pérdid
 crisis. Una regla automática sobre un P95 mal calibrado omite casos o activa alertas falsas y
 puede cambiar la conducta que predice: el uso admisible aquí es pedir revisión humana.
 
+## 10. Predicción de spread en pb y riesgo de refinanciamiento
+
+> Experimento **E**: [`src/ai_evolution/spread_risk.py`](../../src/ai_evolution/spread_risk.py),
+> motor `risk_spread`. Spreads **sintéticos**: no son cotizaciones ni pronósticos.
+
+### 10.1 Auditoría: qué predecían los modelos anteriores
+
+| Experimento | Objetivo | ¿Spread en pb? |
+|---|---|---|
+| A (`risk.py`) | índice de spread sin unidades, a 1 trimestre | no |
+| B | cuantil del crecimiento | no |
+| C | episodios de tensión | no |
+| D (`debt_risk.py`) | cuantiles de deuda/PIB | no |
+
+Por eso E tiene módulo propio y reutiliza los algoritmos y métricas de `risk.py`.
+
+### 10.2 Tres cosas que no se mezclan
+
+| | Ejemplo | Origen |
+|---|---|---|
+| Predicción | spread a 4 trimestres | modelo entrenado y evaluado |
+| Supuesto | referencia 4 %, spreads 250→1100 pb | escrito a mano |
+| Cálculo | 6000 · 0,065 = 390 | aritmética |
+
+### 10.3 Variables
+
+Observadas en t: spread, crecimiento esperado, tasa de referencia, condiciones y tensión
+globales, exposición externa, necesidad de refinanciamiento. Con un trimestre de retardo:
+deuda/PIB, balance primario, fragilidad bancaria. **Estimada**, no observada: cola del
+crecimiento (cuantil 5 % ajustado solo con entrenamiento). Las variables futuras no se usan.
+
+### 10.4 Protocolo
+
+Entrenamiento: objetivo ≤ trimestre 59; validación: origen > 59 y objetivo ≤ 79; prueba:
+origen > 79, con cambio de régimen simulado. Horizontes 1, 4, 8 y 12 trimestres, modelos
+directos. Hiperparámetros fijos. El recomendado es el de menor MAE de **validación**.
+
+### 10.5 Resultados (semilla 45, MAE en pb)
+
+| Modelo (prueba) | 1 trim. | 4 trim. | 8 trim. | 12 trim. |
+|---|---:|---:|---:|---:|
+| persistencia | 30,7 | 81,5 | 129,3 | 186,6 |
+| media histórica | 94,1 | 98,4 | 112,2 | 136,0 |
+| autorregresivo | 30,4 | 81,0 | 131,6 | 181,1 |
+| regresión lineal | 25,7 | 76,8 | 130,8 | 184,2 |
+| random forest | 27,0 | 80,1 | 135,7 | 192,0 |
+| gradient boosting | 27,3 | 81,4 | 133,8 | 193,4 |
+| mediana cuantílica | 25,4 | 74,3 | 130,2 | 185,5 |
+| **elegido en validación** | lineal | cuantílica | cuantílica | lineal |
+| cobertura 90 % en validación | 0,89 | 0,79 | 0,53 | 0,80 |
+| cobertura 90 % en prueba | 0,79 | 0,65 | 0,49 | 0,30 |
+
+- A 4 trimestres, error en el 10 % de spreads más altos: unas tres veces el MAE general.
+- El MAE de prueba del elegido es entre 2,1 y 5,7 veces el de validación.
+- A 4 trimestres, el MAE lineal es 33 pb sin cambio de régimen y 77 pb con él.
+- A 8 y 12 trimestres la media histórica, que no se elige, tiene menos error de prueba:
+  informarlo no autoriza a cambiar la elección.
+- Diez semillas: a 1 trimestre la regresión gana en nueve; a 4 trimestres nadie domina, y
+  algunas semillas tienen errores mucho mayores que la 45.
+- Datos faltantes al azar (20 %, imputados) casi no cambian el MAE (76,8 → 77,2);
+  entrenar sin los episodios altos lo empeora (81,6).
+
+### 10.6 Ejemplo de US$6.000 millones
+
+Supuestos: vence y se refinancia todo cada año, referencia 4 %, crecimiento −2 %.
+
+| Año | Spread **supuesto** | Tasa total | Intereses (US$ M) | Con acceso restringido: refinanciado / brecha / intereses |
+|---|---:|---:|---:|---|
+| 1 | 250 | 6,5 % | 390 | 6000 / 0 / 390 |
+| 2 | 400 | 8,0 % | 480 | 6000 / 0 / 480 |
+| 3 | 600 | 10,0 % | 600 | 4800 / 1200 / 480 |
+| 4 | 850 | 12,5 % | 750 | 2400 / 2400 / 300 |
+| 5 | 1100 | 15,0 % | 900 | 0 / 2400 / 0 |
+
+La brecha es principal que no se refinanció: no se modela cómo se paga y pagar menos
+intereses ahí no es una buena noticia.
+
+Aparte, **predicciones del modelo sintético** para un caso con crecimiento −2 %, tensión
+elevada y spread actual de 250 pb: año 1, 81 pb; año 2, 103 pb; año 3, 34 pb; los tres con
+advertencia. Que *bajen* en un escenario adverso muestra que el modelo revierte a lo visto en
+entrenamiento y no sirve para sustituir los supuestos. Años 4 y 5: sin predicción.
+
+La retroalimentación spread–deuda (`feedback_scenario`) también es un supuesto (5 pb por
+punto de deuda): el spread del año usa la deuda cerrada el año anterior.
+
+### 10.7 Abstención
+
+Se abstiene ante incumplimiento o reestructuración, falta de compradores, spread sobre
+1500 pb, dos o más variables fuera de rango o una a más de 25 % del rango. Advierte ante
+economía no vista, una variable fuera de rango, mala calibración en validación u horizonte
+de varios años. Los umbrales son decisiones del ejercicio.
+
+### 10.8 Límites de generalización
+
+El generador decide los resultados. No hay datos, instrumentos, curva de plazos, liquidez
+ni revisiones reales. Los objetivos se solapan y las economías comparten choques. Las reglas
+de abstención miran variables una a una, así que una combinación inédita puede pasar. La
+selección por validación falla cuando el régimen cambia después. No automatizar emisión,
+refinanciamiento, recortes ni calificaciones.
+
+Las clases 038, 041, 045, 047, 149, 154, 167 y 169 incluyen la ampliación de spread.
+
 ## Fuentes
 
 - Koenker y Bassett (1978): [DOI 10.2307/1913643](https://doi.org/10.2307/1913643)

@@ -409,3 +409,7 @@ mapa completo, con su correspondencia clase a clase, está en la
 - **Heterocedasticidad:** dispersión del error que cambia con las variables.
 - **Modelo de localización y escala:** modela por separado el centro y la dispersión.
 - **Cruce de cuantiles:** un cuantil bajo predicho por encima de uno alto.
+
+- **Punto básico (pb):** 0,01 punto porcentual; 100 pb = 1 %.
+- **Predicción directa e iterada:** un modelo por horizonte frente a reutilizar la salida.
+- **Abstención:** el sistema declara que no puede dar una cifra defendible.

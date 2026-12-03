@@ -268,6 +268,59 @@ La epistémica. La aleatoria es parte del proceso dado el conjunto de variables 
 
 </details>
 
+## 💱 Ampliación spread: intervalos, extrapolación y qué no explica un modelo
+
+Ejercicio con spreads **sintéticos**; no son cotizaciones ni pronósticos de ningún país.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Un intervalo estrecho fuera del rango de entrenamiento no es certeza. Los cuantiles ajustados por separado pueden cruzarse y se reordenan.
+
+### Explicación matemática
+
+```text
+extrapolación lejana: x ∉ [min − 0,25·R, max + 0,25·R],  R = max − min
+```
+
+### Ejemplo básico
+
+Rango de entrenamiento [30, 80]: R = 50; 93 todavía advierte, 93 > 92,5 ya se abstiene.
+
+### Ejemplo profesional
+
+Crecimiento -10 % queda tan lejos del entrenamiento que el modelo se abstiene.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import spread_risk as sr
+from ai_evolution.labs import run_lab
+
+assert 80 + 0.25 * (80 - 30) == 92.5
+for nombre, c in run_lab('risk_spread', seed=45)['result']['casos_de_fallo'].items():
+    print(nombre, c['estado'], c['spread_pb'], c['motivos'])
+```
+
+### Interpretación de métricas
+
+El estado «sin alertas» solo dice que no se activó ninguna regla.
+
+### Riesgos de uso
+
+Las reglas miran cada variable por separado: una combinación inédita puede pasar.
+
+### Evaluación y solución
+
+¿Garantiza la ausencia de alertas que la predicción sea buena?
+
+<details><summary>Solución</summary>
+
+No: la cobertura de prueba muestra errores grandes incluso en casos aceptados.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash

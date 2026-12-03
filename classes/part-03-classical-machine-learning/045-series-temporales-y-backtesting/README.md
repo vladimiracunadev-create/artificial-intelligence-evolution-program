@@ -282,6 +282,65 @@ Porque entrega al modelo un dato publicado después del momento de decidir: es f
 
 </details>
 
+## 💱 Ampliación spread: directo o iterado a varios años
+
+Ejercicio con spreads **sintéticos**; no son cotizaciones ni pronósticos de ningún país.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Un modelo **directo** predice t+h de una vez. Uno **iterado** predice un paso y reutiliza su salida: los errores se propagan. Un escenario plurianual iterado no es lo mismo que un pronóstico a un año.
+
+### Explicación matemática
+
+```text
+directo: ŝ_{t+h} = f_h(x_t)
+iterado: ŝ_{t+k} = f_1(ŝ_{t+k−1}),  k = 1…h
+```
+
+### Ejemplo básico
+
+Con f_1(z) = 0,5·z + 1 y z = 4: los pasos son 3 y 2,5.
+
+### Ejemplo profesional
+
+En la semilla 45 a ocho trimestres, directo e iterado quedan cerca (131,6 y 133,0 pb) y ambos mucho peor que a un trimestre.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import spread_risk as sr
+from ai_evolution.labs import run_lab
+
+z = 4
+for _ in range(2):
+    z = 0.5 * z + 1  # cada paso usa la predicción anterior
+assert z == 2.5
+r = run_lab('risk_spread', seed=45)['result']
+print(r['directo_frente_a_iterado'])
+for h, b in r['horizontes'].items():
+    print(h, b['modelos'][b['elegido_en_validacion']]['prueba']['mae_pb'])
+```
+
+### Interpretación de métricas
+
+El error crece con el horizonte; no compares MAE de horizontes distintos como si fueran la misma tarea.
+
+### Riesgos de uso
+
+A tres años quedan muy pocas observaciones independientes.
+
+### Evaluación y solución
+
+¿Por qué el ejemplo de US$6.000 millones no da spreads predichos para los años 4 y 5?
+
+<details><summary>Solución</summary>
+
+No hay un modelo entrenado y evaluado para esos horizontes; rellenarlos sería una cifra sin respaldo.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash

@@ -16,7 +16,7 @@ from collections import Counter, deque
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from . import debt_risk, risk
+from . import debt_risk, risk, spread_risk
 
 
 def _base(kind: str, seed: int, result: Any, evidence: list[str], limitations: list[str]) -> dict[str, Any]:
@@ -880,6 +880,25 @@ def _risk_debt(seed: int) -> dict[str, Any]:
     )
 
 
+def _risk_spread(seed: int) -> dict[str, Any]:
+    result = copy.deepcopy(spread_risk.spread_experiment(seed))
+    year = result["horizontes"]["4"]
+    chosen = year["elegido_en_validacion"]
+    return _base(
+        "risk_spread",
+        seed,
+        result,
+        [f"A 4 trimestres, elegido en validación: {chosen}; MAE de prueba "
+         f"{year['modelos'][chosen]['prueba']['mae_pb']} pb.",
+         f"Cobertura de prueba del intervalo 90 %: {year['intervalo_90']['prueba']['cobertura']}."],
+        [
+            "Spreads sintéticos en pb: no son cotizaciones ni pronósticos de ningún país.",
+            "El escenario de refinanciamiento con spreads supuestos es aritmética, no predicción.",
+            "La abstención cubre casos conocidos; no garantiza que lo demás sea fiable.",
+        ],
+    )
+
+
 RUNNERS: dict[str, Callable[[int], dict[str, Any]]] = {
     "search": _search,
     "logic": _logic,
@@ -890,6 +909,7 @@ RUNNERS: dict[str, Callable[[int], dict[str, Any]]] = {
     "risk_quantile": _risk_quantile,
     "risk_tension": _risk_tension,
     "risk_debt": _risk_debt,
+    "risk_spread": _risk_spread,
     "neural": _neural,
     "attention": _attention,
     "perception": _perception,

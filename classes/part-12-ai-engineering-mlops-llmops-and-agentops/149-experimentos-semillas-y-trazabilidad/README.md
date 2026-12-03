@@ -174,6 +174,61 @@ semilla reproduce el resultado; **cambiarla** muestra cuánto depende la conclus
 muestra. Registra ambas cosas. Reproducible no significa válido: un experimento con fuga
 de información también se reproduce perfectamente.
 
+## 💱 Ampliación spread: reproducir y trazar una cifra
+
+Ejercicio con spreads **sintéticos**; no son cotizaciones ni pronósticos de ningún país.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Cada cifra debe poder rastrearse a una semilla, una versión de código, un horizonte, un modelo y su **origen**: predicción, supuesto o cálculo.
+
+### Explicación matemática
+
+```text
+registro = (semilla, horizonte, modelo, corte, origen, estado, valor)
+```
+
+### Ejemplo básico
+
+«390» sin origen no dice nada; «390 = cálculo sobre spread supuesto de 250 pb y referencia 4 %» sí.
+
+### Ejemplo profesional
+
+`predict_spread` devuelve `origen`, `estado` y `motivos` junto a la cifra.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import spread_risk as sr
+from ai_evolution.labs import run_lab
+
+a = sr.spread_panel(45)
+sr.spread_panel.cache_clear()
+assert a == sr.spread_panel(45)  # misma semilla, mismos datos
+p = sr.predict_spread(sr.stress_case(45, spread_bp=250), 45, 4)
+print(json.dumps(p, ensure_ascii=False, indent=2))
+```
+
+### Interpretación de métricas
+
+Reproducible no significa correcto.
+
+### Riesgos de uso
+
+Perder el origen al copiar la cifra a un informe.
+
+### Evaluación y solución
+
+¿Qué campo distingue el escenario supuesto de la predicción del modelo?
+
+<details><summary>Solución</summary>
+
+El origen declarado de los spreads.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash

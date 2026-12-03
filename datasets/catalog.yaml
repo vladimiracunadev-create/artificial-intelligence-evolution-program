@@ -85,3 +85,9 @@ datasets:
   source: src/ai_evolution/debt_risk.py
   license: generado por el código del repositorio (MIT); no contiene datos de terceros
   use: cuantiles condicionales, colas superiores, cruce de cuantiles, horizontes y cambio de régimen
+- id: synthetic-spread-panel
+  name: Panel sintético de spreads en puntos básicos (10 economías ficticias)
+  domain: tabular-temporal
+  source: src/ai_evolution/spread_risk.py
+  license: generado por el código del repositorio (MIT); no contiene datos de terceros
+  use: pronóstico multihorizonte, cuantiles, abstención y escenarios de refinanciamiento

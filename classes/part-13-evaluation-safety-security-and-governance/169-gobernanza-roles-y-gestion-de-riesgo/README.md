@@ -257,6 +257,60 @@ Versión de modelo y datos, fecha de información, cuantiles, cobertura históri
 
 </details>
 
+## 💱 Ampliación spread: cuándo abstenerse y quién decide
+
+Ejercicio con spreads **sintéticos**; no son cotizaciones ni pronósticos de ningún país.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Sin compradores, con incumplimiento o reestructuración, o lejos de lo visto, la respuesta correcta es **no dar cifra**. Ninguna decisión de emisión, refinanciamiento o recorte debe automatizarse con estos modelos.
+
+### Explicación matemática
+
+```text
+estado ∈ {sin_alertas, advertencia, abstención}
+```
+
+### Ejemplo básico
+
+Sin acceso al mercado no existe tasa a la que refinanciar: abstención.
+
+### Ejemplo profesional
+
+Un sistema responsable entrega estado y motivos, y deriva a revisión humana.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import spread_risk as sr
+from ai_evolution.labs import run_lab
+
+p = sr.predict_spread(sr.stress_case(45, market_access=False), 45, 4)
+assert p['estado'] == 'abstencion' and p['spread_pb'] is None
+print(p['motivos'])
+print(sr.refinancing_scenario([250, 400, 600], access=(1, 0.5, 0)))
+```
+
+### Interpretación de métricas
+
+Una abstención no es un fallo del sistema: es parte de su salida.
+
+### Riesgos de uso
+
+Sustituir la abstención por el último valor conocido sin avisar.
+
+### Evaluación y solución
+
+Nombra dos decisiones que no automatizarías con este laboratorio.
+
+<details><summary>Solución</summary>
+
+Por ejemplo, emitir o refinanciar deuda y recortar gasto; también calificar a un país.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash

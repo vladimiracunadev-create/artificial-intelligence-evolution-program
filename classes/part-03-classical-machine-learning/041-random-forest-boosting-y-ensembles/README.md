@@ -248,6 +248,62 @@ Sus predicciones quedan acotadas por lo aprendido en las hojas; un régimen nuev
 
 </details>
 
+## 💱 Ampliación spread: ensambles frente a modelos simples en spreads
+
+Ejercicio con spreads **sintéticos**; no son cotizaciones ni pronósticos de ningún país.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Random forest y gradient boosting compiten con persistencia, promedio histórico, autorregresivo y regresiones. El modelo se elige con validación; la prueba solo informa.
+
+### Explicación matemática
+
+```text
+elegido = argmin_m MAE_validación(m)
+degradación = MAE_prueba / MAE_validación
+```
+
+### Ejemplo básico
+
+Validación A = 30 pb y B = 34 pb: se elige A aunque B resultara mejor en prueba.
+
+### Ejemplo profesional
+
+En diez semillas, a un trimestre la regresión lineal tiene el menor MAE en nueve; a cuatro trimestres ningún modelo domina.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import spread_risk as sr
+from ai_evolution.labs import run_lab
+
+for h, bloque in run_lab('risk_spread', seed=45)['result']['horizontes'].items():
+    elegido = bloque['elegido_en_validacion']
+    print(h, elegido, bloque['degradacion_mae_prueba_sobre_validacion'])
+    mejores = min(bloque['modelos'], key=lambda n: bloque['modelos'][n]['validacion']['mae_pb'])
+    assert elegido == mejores
+```
+
+### Interpretación de métricas
+
+Compara siempre con la persistencia en las mismas filas y horizonte.
+
+### Riesgos de uso
+
+El generador es casi lineal en el logaritmo, lo que favorece a la regresión.
+
+### Evaluación y solución
+
+¿Qué está mal en elegir el modelo con menor MAE de prueba?
+
+<details><summary>Solución</summary>
+
+La prueba dejaría de ser una estimación fuera de muestra: se habría usado para decidir.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash
