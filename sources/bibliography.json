@@ -10306,6 +10306,46 @@
       }
     },
     {
+      "id": "doi-10-1016-j-jeconom-2019-04-009",
+      "type": "paper",
+      "authors": [
+        "Machado, José A.F.",
+        "Santos Silva, J.M.C."
+      ],
+      "title": "Journal of Econometrics",
+      "published": "2019",
+      "authority": "DOI Foundation",
+      "doi": "10.1016/j.jeconom.2019.04.009",
+      "locator": "https://doi.org/10.1016/j.jeconom.2019.04.009",
+      "status": "verificada",
+      "container": "Journal of Econometrics",
+      "url_keys": [
+        "doi.org/10.1016/j.jeconom.2019.04.009"
+      ],
+      "aliases": [
+        "journal of econometrics"
+      ],
+      "used_in": [
+        "classes/part-03-classical-machine-learning/038-regresion-lineal-regularizacion-y-diagnostico/README.md"
+      ],
+      "uses": 1,
+      "citation": "[Machado & Santos Silva (2019), \"Quantiles via moments\", *Journal of Econometrics*. DOI 10.1016/j.jeconom.2019.04.009](https://doi.org/10.1016/j.jeconom.2019.04.009)",
+      "checked": {
+        "last_check": "2026-12-03",
+        "method": "crossref",
+        "ok": true,
+        "http_status": 200,
+        "resolved_title": "Quantiles via moments",
+        "resolved_authors": [
+          "Machado, José A.F.",
+          "Santos Silva, J.M.C."
+        ],
+        "resolved_year": "2019",
+        "container": "Journal of Econometrics",
+        "title_matches": false
+      }
+    },
+    {
       "id": "doi-10-1016-j-mechatronics-2018-02-009",
       "type": "paper",
       "authors": [
@@ -14537,6 +14577,93 @@
       }
     },
     {
+      "id": "doi-10-3982-ecta7880",
+      "type": "paper",
+      "authors": [
+        "Chernozhukov",
+        "Fernández-Val",
+        "Galichon"
+      ],
+      "title": "Econometrica",
+      "published": "2010",
+      "authority": "DOI Foundation",
+      "doi": "10.3982/ECTA7880",
+      "locator": "https://doi.org/10.3982/ECTA7880",
+      "status": "verificada",
+      "container": "econometrica",
+      "url_keys": [
+        "doi.org/10.3982/ecta7880"
+      ],
+      "aliases": [],
+      "used_in": [
+        "classes/part-03-classical-machine-learning/038-regresion-lineal-regularizacion-y-diagnostico/README.md"
+      ],
+      "uses": 1,
+      "citation": "[Chernozhukov, Fernández-Val & Galichon (2010), \"Quantile and Probability Curves Without Crossing\", *Econometrica*. DOI 10.3982/ECTA7880](https://doi.org/10.3982/ECTA7880)",
+      "checked": {
+        "last_check": "2026-12-03",
+        "method": "crossref",
+        "ok": true,
+        "http_status": 200,
+        "resolved_title": "Quantile and Probability Curves Without Crossing",
+        "resolved_authors": [],
+        "resolved_year": "2010",
+        "container": "Econometrica",
+        "title_matches": false
+      }
+    },
+    {
+      "id": "doi-10-5089-9798229010122-001",
+      "type": "paper",
+      "authors": [
+        "Furceri, Davide",
+        "Giannone, Domenico",
+        "Kisat, Faizaan",
+        "Lam, Waikei",
+        "Li, Hongchi"
+      ],
+      "title": "Debt-at-Risk",
+      "published": "2025",
+      "authority": "DOI Foundation",
+      "doi": "10.5089/9798229010122.001",
+      "locator": "https://doi.org/10.5089/9798229010122.001",
+      "status": "verificada",
+      "container": "IMF Working Papers",
+      "url_keys": [
+        "doi.org/10.5089/9798229010122.001"
+      ],
+      "aliases": [],
+      "used_in": [
+        "classes/part-02-probabilistic-evolutionary-and-decision-ai/025-razonamiento-con-incertidumbre/README.md",
+        "classes/part-03-classical-machine-learning/038-regresion-lineal-regularizacion-y-diagnostico/README.md",
+        "classes/part-03-classical-machine-learning/041-random-forest-boosting-y-ensembles/README.md",
+        "classes/part-03-classical-machine-learning/045-series-temporales-y-backtesting/README.md",
+        "classes/part-03-classical-machine-learning/047-metricas-calibracion-sesgo-y-costo-de-error/README.md",
+        "classes/part-12-ai-engineering-mlops-llmops-and-agentops/154-deriva-feedback-y-evaluacion-continua/README.md",
+        "classes/part-13-evaluation-safety-security-and-governance/167-explicabilidad-incertidumbre-y-calibracion/README.md",
+        "classes/part-13-evaluation-safety-security-and-governance/169-gobernanza-roles-y-gestion-de-riesgo/README.md"
+      ],
+      "uses": 8,
+      "citation": "[Furceri, Giannone, Kisat, Lam & Li (2025), \"Debt-at-Risk\", IMF Working Paper 25/86. DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001)",
+      "checked": {
+        "last_check": "2026-12-03",
+        "method": "crossref",
+        "ok": true,
+        "http_status": 200,
+        "resolved_title": "Debt-at-Risk",
+        "resolved_authors": [
+          "Furceri, Davide",
+          "Giannone, Domenico",
+          "Kisat, Faizaan",
+          "Lam, Waikei",
+          "Li, Hongchi"
+        ],
+        "resolved_year": "2025",
+        "container": "IMF Working Papers",
+        "title_matches": true
+      }
+    },
+    {
       "id": "doi-10-6028-nist-ai-100-1",
       "type": "paper",
       "authors": [
@@ -14715,6 +14842,38 @@
       ],
       "uses": 1,
       "citation": "[Guyon & Elisseeff (2003), \"An Introduction to Variable and Feature Selection\", JMLR 3 (texto completo oficial)](https://www.jmlr.org/papers/v3/guyon03a.html)",
+      "checked": {
+        "last_check": "2026-12-03",
+        "method": "ninguno",
+        "ok": false,
+        "detail": "artículo sin DOI localizado"
+      }
+    },
+    {
+      "id": "jmlr-org-papers-v7-meinshausen06a-html",
+      "type": "paper",
+      "authors": [
+        "Meinshausen"
+      ],
+      "title": "Journal of Machine Learning Research",
+      "published": "2006",
+      "authority": "Journal of Machine Learning Research",
+      "locator": "https://jmlr.org/papers/v7/meinshausen06a.html",
+      "volatile": false,
+      "status": "pendiente",
+      "pending_reason": "artículo sin DOI localizado en la fuente primaria",
+      "container": null,
+      "url_keys": [
+        "jmlr.org/papers/v7/meinshausen06a.html"
+      ],
+      "aliases": [
+        "journal of machine learning research"
+      ],
+      "used_in": [
+        "classes/part-03-classical-machine-learning/041-random-forest-boosting-y-ensembles/README.md"
+      ],
+      "uses": 1,
+      "citation": "[Meinshausen (2006), \"Quantile Regression Forests\", *Journal of Machine Learning Research* 7](https://jmlr.org/papers/v7/meinshausen06a.html)",
       "checked": {
         "last_check": "2026-12-03",
         "method": "ninguno",

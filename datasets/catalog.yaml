@@ -79,3 +79,9 @@ datasets:
   source: src/ai_evolution/risk.py
   license: generado por el código del repositorio (MIT); no contiene datos de terceros
   use: predicción puntual, cuantiles, calibración, fuga temporal y deriva
+- id: synthetic-debt-panel
+  name: Panel sintético de deuda/PIB (20 economías ficticias)
+  domain: tabular-temporal
+  source: src/ai_evolution/debt_risk.py
+  license: generado por el código del repositorio (MIT); no contiene datos de terceros
+  use: cuantiles condicionales, colas superiores, cruce de cuantiles, horizontes y cambio de régimen

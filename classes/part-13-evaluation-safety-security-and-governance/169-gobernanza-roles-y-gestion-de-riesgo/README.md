@@ -199,6 +199,64 @@ pasa de 0,1 en validación a
 define quién fija los costos, quién puede anular la salida, qué deriva suspende el modelo
 y cómo se corrige un daño. Una clasificación no es una política.
 
+## 📈 Ampliación Debt-at-Risk: qué pasa si una regla actúa sobre el DaR
+
+Ejercicio con deuda **sintética**; no describe países ni reproduce el trabajo del FMI.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Automatizar «si DaR supera un umbral, entonces actuar» convierte un cuantil incierto en una decisión. Un P95 que subestima deja pasar casos; uno que sobrestima activa restricciones innecesarias, que a su vez pueden cambiar el comportamiento que se predice.
+
+### Explicación matemática
+
+```text
+alerta = 1[Q̂_0,95 > L]
+costo = c_omisión·#(sin alerta y d > L) + c_falsa·#(alerta y d ≤ L)
+```
+
+### Ejemplo básico
+
+Umbral 90; pronósticos P95 = [85, 95, 92] y deuda observada [93, 80, 96]: una omisión y una falsa alerta.
+
+### Ejemplo profesional
+
+Usar el DaR para **solicitar revisión humana**, mostrando mediana, P95, cobertura reciente y fecha de los datos; nunca para recortar presupuesto o calificar un país automáticamente.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import debt_risk as dar
+from ai_evolution.labs import run_lab
+from ai_evolution.risk import coverage_below, empirical_quantile, pinball
+
+L = 90
+pred, obs = [85, 95, 92], [93, 80, 96]
+omisiones = sum(p <= L < y for p, y in zip(pred, obs))
+falsas = sum(p > L >= y for p, y in zip(pred, obs))
+assert (omisiones, falsas) == (1, 1)
+print(omisiones, falsas, 5 * omisiones + falsas)
+```
+
+### Interpretación de métricas
+
+Los costos son un juicio explícito de quien decide, no algo que el modelo estime. Una alerta con P95 > L no significa probabilidad alta de superar L: solo que supera 5 % según el modelo.
+
+### Riesgos de uso
+
+Reacción de los actores al umbral, falta de recurso y falsa objetividad.
+
+### Evaluación y solución
+
+¿Qué registro exigirías antes de permitir que la alerta influya en una decisión?
+
+<details><summary>Solución</summary>
+
+Versión de modelo y datos, fecha de información, cuantiles, cobertura histórica, responsable que revisa y vía de apelación.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash
@@ -262,6 +320,7 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 - [IIA (2020), *The IIA's Three Lines Model* (tres líneas de defensa)](https://www.theiia.org/en/content/position-papers/2020/the-iias-three-lines-model-an-update-of-the-three-lines-of-defense/) — uso: referencia consultada en su fuente original
 - [ISO/IEC 23894:2023 — Gestión del riesgo de la IA](https://www.iso.org/standard/77304.html) — uso: marco normativo de referencia
 - [ISO 31000:2018 — Gestión del riesgo (principios y directrices)](https://www.iso.org/standard/65694.html) — uso: marco normativo de referencia
+- [Furceri, Giannone, Kisat, Lam & Li (2025), "Debt-at-Risk", IMF Working Paper 25/86. DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001) — uso: investigación aplicada que inspira el ejercicio
 
 <!-- papers:inicio -->
 

@@ -13,6 +13,13 @@
 
 - ¿Qué afirma y qué no afirma la importancia por permutación?
 
+## 📈 Debt-at-Risk (datos sintéticos)
+
+- ¿Cuál de las dos incertidumbres podría reducirse con más datos del mismo régimen?
+- Ejecuta el código de la ampliación y justifica una conclusión que no exceda los datos.
+
+La solución de referencia está en `notebook_solution.ipynb` y en el README.
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

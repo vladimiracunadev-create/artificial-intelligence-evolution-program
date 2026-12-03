@@ -14,6 +14,13 @@
 - ¿Por qué un AUROC alto no demuestra alerta temprana? Usa la línea base de inicios.
 - Distingue discriminación de calibración con dos métricas del laboratorio.
 
+## 📈 Debt-at-Risk (datos sintéticos)
+
+- Si el DaR de un país es 90 %, ¿cuál es su probabilidad de incumplimiento?
+- Ejecuta el código de la ampliación y justifica una conclusión que no exceda los datos.
+
+La solución de referencia está en `notebook_solution.ipynb` y en el README.
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

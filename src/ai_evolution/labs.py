@@ -16,7 +16,7 @@ from collections import Counter, deque
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from . import risk
+from . import debt_risk, risk
 
 
 def _base(kind: str, seed: int, result: Any, evidence: list[str], limitations: list[str]) -> dict[str, Any]:
@@ -861,6 +861,25 @@ def _risk_tension(seed: int) -> dict[str, Any]:
     )
 
 
+def _risk_debt(seed: int) -> dict[str, Any]:
+    result = copy.deepcopy(debt_risk.debt_at_risk_experiment(seed))
+    models = result["horizontes"]["3"]["modelos"]
+    coverage = ", ".join(f"{n} {v['prueba']['cobertura_p95']}" for n, v in models.items())
+    loss = ", ".join(f"{n} {v['prueba']['pinball_p95']}" for n, v in models.items())
+    return _base(
+        "risk_debt",
+        seed,
+        result,
+        [f"Pinball P95 de prueba a 3 años: {loss}.",
+         f"Cobertura P95 de prueba a 3 años (nominal 0,95): {coverage}."],
+        [
+            "Deuda sintética: no describe países ni reproduce el trabajo del FMI.",
+            "El cuantil 95 de deuda/PIB no es una probabilidad de crisis ni de incumplimiento.",
+            "El orden entre modelos depende del proceso generador y de la semilla.",
+        ],
+    )
+
+
 RUNNERS: dict[str, Callable[[int], dict[str, Any]]] = {
     "search": _search,
     "logic": _logic,
@@ -870,6 +889,7 @@ RUNNERS: dict[str, Callable[[int], dict[str, Any]]] = {
     "risk_point": _risk_point,
     "risk_quantile": _risk_quantile,
     "risk_tension": _risk_tension,
+    "risk_debt": _risk_debt,
     "neural": _neural,
     "attention": _attention,
     "perception": _perception,

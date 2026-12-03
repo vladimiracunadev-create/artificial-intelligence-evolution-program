@@ -400,3 +400,12 @@ mapa completo, con su correspondencia clase a clase, está en la
 - **Intervalo conforme:** intervalo calibrado con errores de un bloque aparte; su garantía exige intercambiabilidad.
 - **Fuga de información:** usar al entrenar o predecir algo que no estaba disponible en ese momento.
 - **Deriva de concepto:** cambio en la relación entre entradas y objetivo.
+
+## Predicción distribucional
+
+- **Cuantil condicional:** valor bajo el cual queda una fracción q de los resultados, dado x.
+- **Debt-at-Risk (DaR):** cuantil 95 de deuda/PIB futura dada la información disponible; no es
+  probabilidad de crisis ni de incumplimiento.
+- **Heterocedasticidad:** dispersión del error que cambia con las variables.
+- **Modelo de localización y escala:** modela por separado el centro y la dispersión.
+- **Cruce de cuantiles:** un cuantil bajo predicho por encima de uno alto.

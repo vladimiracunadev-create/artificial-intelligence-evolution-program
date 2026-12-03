@@ -19,7 +19,16 @@ Este proyecto sigue Versionado Semántico y conserva hechos históricos.
 - Los conteos que aparecen en cada entrada son los de **esa** versión. Para el
   estado actual, mira el [roadmap](ROADMAP.md) o ejecuta `ai-evolution validate`.
 
-## Sin publicar
+## 0.18.0 — 2026-12-03
+
+### Debt-at-Risk: predicción distribucional
+
+- Cuarto experimento (`risk_debt`, módulo `debt_risk.py`) con deuda/PIB sintética, seis
+  modelos de cuantiles, tres horizontes, cambio de régimen contrafactual y economías no
+  vistas. No reproduce la investigación del FMI que lo inspira.
+- Ampliaciones en las clases 025, 038, 041, 045, 047, 154, 167 y 169 (README, evaluación y
+  tres notebooks) y sección propia en el caso de riesgo.
+- Corregidos textos de los notebooks 038 y 047 que describían su laboratorio anterior.
 
 ### Predicción, riesgo e incertidumbre
 

@@ -143,6 +143,64 @@ probabilidad de un evento. Cada resumen es una tarea distinta, con su propia pé
 insuficientes y crece ante un cambio de régimen que el entrenamiento no vio. Las clases
 038, 045 y 047 desarrollan las tres tareas sobre un mismo panel sintético ([caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md)).
 
+## 📈 Ampliación Debt-at-Risk: del número único a la distribución predictiva
+
+Ejercicio con deuda **sintética**; no describe países ni reproduce el trabajo del FMI.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Una predicción puntual entrega un número; una predicción **distribucional** entrega cuánto puede variar el resultado dado lo que se sabe hoy. La función de distribución condicional y sus cuantiles describen la misma información.
+
+### Explicación matemática
+
+```text
+F(y | x) = P(Y ≤ y | X = x)
+Q_q(Y | x) = inf { y : F(y | x) ≥ q },   0 < q < 1
+```
+
+### Ejemplo básico
+
+Cinco escenarios equiprobables de deuda: 60, 62, 63, 65 y 90 % del PIB. La media es 68, la mediana 63 y el cuantil 95 interpolado 85. Tres resúmenes distintos de la misma distribución.
+
+### Ejemplo profesional
+
+Un informe de riesgo publica mediana y cuantil 95 juntos: «mediana 63 %, DaR 85 %». La brecha de 22 puntos comunica la asimetría que la media esconde.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import debt_risk as dar
+from ai_evolution.labs import run_lab
+from ai_evolution.risk import coverage_below, empirical_quantile, pinball
+
+deuda = [60, 62, 63, 65, 90]
+media = sum(deuda) / len(deuda)
+mediana = empirical_quantile(deuda, 0.5)  # no depende de cuán extremo sea el máximo
+p95 = empirical_quantile(deuda, 0.95)
+assert (media, mediana) == (68, 63) and round(p95) == 85
+print(media, mediana, round(p95, 2), round(p95 - mediana, 2))
+```
+
+### Interpretación de métricas
+
+El cuantil 95 dice que, según la distribución usada, 95 % de la masa queda por debajo. No dice qué ocurre por encima.
+
+### Riesgos de uso
+
+Confundir el cuantil 95 con el peor caso, o con una probabilidad de crisis.
+
+### Evaluación y solución
+
+Si el máximo pasa de 90 a 900, ¿qué cambia en la media, la mediana y el P95?
+
+<details><summary>Solución</summary>
+
+La media sube mucho, la mediana no cambia y el P95 interpolado cambia porque con cinco datos depende del máximo.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash
@@ -206,6 +264,7 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 - Koller, D. & Friedman, N. (2009). *Probabilistic Graphical Models*, caps. 2-3. [https://mitpress.mit.edu/9780262013192/probabilistic-graphical-models/](https://mitpress.mit.edu/9780262013192/probabilistic-graphical-models/) — uso: referencia consultada en su fuente original
 - Murphy, K. (2022). *Probabilistic Machine Learning: An Introduction*, cap. 2. [https://probml.github.io/pml-book/book1.html](https://probml.github.io/pml-book/book1.html) — uso: desarrollo extendido del tema
 - Pearl, J. (1988). *Probabilistic Reasoning in Intelligent Systems*. Morgan Kaufmann. — uso: desarrollo extendido del tema
+- [Furceri, Giannone, Kisat, Lam & Li (2025), "Debt-at-Risk", IMF Working Paper 25/86. DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001) — uso: investigación aplicada que inspira el ejercicio
 
 <!-- papers:inicio -->
 

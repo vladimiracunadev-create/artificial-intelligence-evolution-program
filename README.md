@@ -14,7 +14,7 @@ agentes, multiagentes, robótica, MLOps, seguridad y frontera.**
 [![Security](https://github.com/vladimiracunadev-create/artificial-intelligence-evolution-program/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/vladimiracunadev-create/artificial-intelligence-evolution-program/actions/workflows/security.yml)
 [![Pages](https://github.com/vladimiracunadev-create/artificial-intelligence-evolution-program/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/vladimiracunadev-create/artificial-intelligence-evolution-program/actions/workflows/pages.yml)
 
-[![Version](https://img.shields.io/badge/version-0.17.0-orange?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.18.0-orange?style=for-the-badge)](CHANGELOG.md)
 [![Classes](https://img.shields.io/badge/classes-184%20·%2015%20partes-7c5cff?style=for-the-badge)](classes/)
 [![Papers](https://img.shields.io/badge/papers-148%20fundacionales-c9184a?style=for-the-badge)](papers/README.md)
 <!-- sources-badge:inicio -->
@@ -68,7 +68,7 @@ agentes, multiagentes, robótica, MLOps, seguridad y frontera.**
 | Currículo | ✅ 184/184 clases documentadas |
 | Papers | ✅ 148 fichas de 18 secciones + 156 notebooks + 148 motores + 5 anexos + un PDF por paper + enlaces de vuelta en 171 clases |
 | Notebooks | ✅ 184 recorridos + 184 estudiantes + 184 soluciones |
-| Laboratorios | ✅ 184 entrypoints que reutilizan 30 motores de clase; las siete superficies rápidas tienen motor específico |
+| Laboratorios | ✅ 184 entrypoints que reutilizan 30 motores de clase (más `risk_debt`, usado desde notebooks); las siete superficies rápidas tienen motor específico |
 | Datasets | ✅ catálogo de fuentes públicas reales; sin fallback sintético silencioso |
 | Bibliografía | ✅ cada clase declara su bibliografía de apoyo —libro, edición y localizador— desde [`sources/bibliography.json`](sources/bibliography.json); lo que no resuelve queda marcado con motivo |
 | CLI | ✅ `ai-evolution catalog`, `run`, `validate`, `frontier`, `progress`, `papers`, `paper`, `paper-lab` |
@@ -485,7 +485,7 @@ extiende**.
 
 - 🧬 un **mapa evolutivo completo** de la IA: 184 clases de la lógica simbólica a los sistemas agénticos, donde cada etapa explica la siguiente;
 - 📜 un **eje de 148 papers fundacionales** que ancla ese mapa en sus fuentes primarias, de Pearson (1901) a DeepSeek-R1 (2025), con bloques de fundamentos, IA simbólica, machine learning clásico, representación, agentes y multiagente, con fichas verificables, miniaturas ejecutables y anexos matemáticos;
-- 🧪 material **ejecutable y verificable**: 708 notebooks (552 de clase + 156 de papers), 184 laboratorios locales y 175 motores deterministas (27 de clase + 148 de papers) con contratos JSON que declaran `evidence` y `limitations`;
+- 🧪 material **ejecutable y verificable**: 708 notebooks (552 de clase + 156 de papers), 184 laboratorios locales y 179 motores deterministas (31 de clase + 148 de papers) con contratos JSON que declaran `evidence` y `limitations`;
 - 📖 contenido **abierto y gratuito en español**, legible en GitHub, en un sitio PWA instalable o en 165 PDFs imprimibles;
 - 🗣️ un temario **alineado al vocabulario 2026** de la industria: harness, loop, graph, context engineering y compañía, con glosario propio;
 - 🔍 material **honesto sobre sus límites**: cada laboratorio declara qué demuestra y qué no.

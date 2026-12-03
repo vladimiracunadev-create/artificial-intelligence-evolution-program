@@ -217,6 +217,68 @@ que al centro. Es una asociación del modelo, no un efecto causal.
 (2) Repite con `q = 0,5` y relaciónala con el MAE. (3) Ejecuta el experimento con tres
 semillas y explica por qué cambia la cobertura. Protocolo completo en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
 
+## 📈 Ampliación Debt-at-Risk: cola superior, heterocedasticidad y modelos de localización y escala
+
+Ejercicio con deuda **sintética**; no describe países ni reproduce el trabajo del FMI.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Si la dispersión depende de las variables (**heterocedasticidad**), una media con residuo de varianza constante coloca mal la cola. Un modelo de localización y escala separa el centro y la dispersión; la regresión cuantílica estima cada cuantil por separado (Koenker y Bassett). Furceri et al. usan un panel de localización y escala estimado con el método de Machado y Santos Silva; aquí solo se enseña una versión simplificada, sin efectos fijos.
+
+### Explicación matemática
+
+```text
+y = m(x) + s(x)·e
+Q_q(y | x) = m(x) + s(x)·Q_q(e),   s(x) > 0
+ρ_q(u) = max(q·u, (q−1)·u),   u = y − predicción
+```
+
+### Ejemplo básico
+
+Con m = 70 y Q_0,95(e) = 1,645: si s = 2 el P95 es 73,29; si s = 6 es 79,87. Misma media, distinto riesgo.
+
+### Ejemplo profesional
+
+Deuda a tres años con condiciones financieras restrictivas: el centro puede moverse poco y la cola superior mucho. En el experimento D, barajar `condiciones_t` es lo que más empeora la pinball P95 del modelo de localización y escala; eso describe al modelo, no una causa.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import debt_risk as dar
+from ai_evolution.labs import run_lab
+from ai_evolution.risk import coverage_below, empirical_quantile, pinball
+
+def p95(m, s, z=1.645):
+    return m + s * z  # localización + escala * cuantil del error
+
+assert round(p95(70, 2), 2) == 73.29 and round(p95(70, 6), 2) == 79.87
+resultado = run_lab('risk_debt', seed=45)['result']
+for nombre, modelo in resultado['horizontes']['3']['modelos'].items():
+    print(nombre, modelo['prueba']['pinball_p95'], modelo['prueba']['cobertura_p95'])
+cruces = {q: v for q, v in {0.5: 10.0, 0.9: 14.0, 0.95: 12.0}.items()}
+print(dar.crossing_rate([cruces]), dar.rearrange(cruces))  # cruce y corrección
+```
+
+### Interpretación de métricas
+
+Compara pinball P95 entre modelos sobre las mismas filas y el mismo horizonte; la cobertura nominal es 0,95. Cuantiles ajustados por separado pueden **cruzarse** (P90 > P95): se detecta y se corrige reordenando (Chernozhukov et al.).
+
+### Riesgos de uso
+
+Reordenar elimina la incoherencia, no la mala calibración. Un cuantil extremo se ajusta con pocos datos efectivos.
+
+### Evaluación y solución
+
+¿Por qué corregir el cruce no demuestra que el P95 esté bien estimado?
+
+<details><summary>Solución</summary>
+
+El reordenamiento solo impone monotonía entre cuantiles; la cobertura fuera de muestra puede seguir lejos de la nominal.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash
@@ -282,6 +344,9 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 - [Tibshirani (1996), "Regression Shrinkage and Selection via the Lasso", JRSS B. DOI 10.1111/j.2517-6161.1996.tb02080.x](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x) — uso: fuente primaria del mecanismo estudiado
 - [Hoerl & Kennard (1970), "Ridge Regression: Biased Estimation for Nonorthogonal Problems", Technometrics. DOI 10.1080/00401706.1970.10488634](https://doi.org/10.1080/00401706.1970.10488634) — uso: fuente primaria del mecanismo estudiado
 - [scikit-learn User Guide — Linear Models](https://scikit-learn.org/stable/modules/linear_model.html) — uso: referencia consultada en su fuente original
+- [Machado & Santos Silva (2019), "Quantiles via moments", *Journal of Econometrics*. DOI 10.1016/j.jeconom.2019.04.009](https://doi.org/10.1016/j.jeconom.2019.04.009) — uso: fuente primaria del mecanismo estudiado
+- [Chernozhukov, Fernández-Val & Galichon (2010), "Quantile and Probability Curves Without Crossing", *Econometrica*. DOI 10.3982/ECTA7880](https://doi.org/10.3982/ECTA7880) — uso: fuente primaria del mecanismo estudiado
+- [Furceri, Giannone, Kisat, Lam & Li (2025), "Debt-at-Risk", IMF Working Paper 25/86. DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001) — uso: investigación aplicada que inspira el ejercicio
 
 <!-- papers:inicio -->
 

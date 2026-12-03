@@ -13,6 +13,13 @@
 
 - Distingue deriva de datos de deriva de concepto con las cifras del caso.
 
+## 📈 Debt-at-Risk (datos sintéticos)
+
+- ¿Por qué no basta esperar a medir cobertura en un modelo a cinco años?
+- Ejecuta el código de la ampliación y justifica una conclusión que no exceda los datos.
+
+La solución de referencia está en `notebook_solution.ipynb` y en el README.
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

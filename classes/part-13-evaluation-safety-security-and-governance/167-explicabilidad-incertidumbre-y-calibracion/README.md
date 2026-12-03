@@ -210,6 +210,64 @@ prueba causalidad), el **intervalo conforme** (cobertura
 para un nominal de 0,9) y el **escenario extremo** (fuera del soporte, lineal y árboles dan
 respuestas muy distintas y los datos no permiten arbitrar).
 
+## 📈 Ampliación Debt-at-Risk: incertidumbre aleatoria frente a epistémica
+
+Ejercicio con deuda **sintética**; no describe países ni reproduce el trabajo del FMI.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+La brecha P95−P50 de un modelo describe variación **aleatoria** del resultado dado x (según ese modelo). Cuánto cambia el propio P95 al reajustar con otra muestra es incertidumbre **epistémica** sobre la estimación. Ninguna de las dos incluye un régimen que el modelo no conoce.
+
+### Explicación matemática
+
+```text
+aleatoria ≈ Q̂_0,95(x) − Q̂_0,50(x)
+epistémica ≈ dispersión de Q̂*_0,95(x) entre remuestreos por bloques de años
+```
+
+### Ejemplo básico
+
+Tres reajustes dan P95 de 78, 80 y 85 para el mismo caso: la estimación se mueve 7 puntos aunque cada modelo declare su propia brecha.
+
+### Ejemplo profesional
+
+En la semilla 45 el ancho medio del IC 90 % del P95 a tres años ronda 6 puntos, frente a una brecha P95−P50 de unos 18.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import debt_risk as dar
+from ai_evolution.labs import run_lab
+from ai_evolution.risk import coverage_below, empirical_quantile, pinball
+
+reajustes = [78, 80, 85]
+assert max(reajustes) - min(reajustes) == 7
+resultado = run_lab('risk_debt', seed=45)['result']
+print(resultado['incertidumbre_epistemica_h3'])  # epistémica (remuestreo)
+print(resultado['horizontes']['3']['modelos']['localizacion_escala']['prueba']['brecha_p95_p50_media'])
+print(resultado['importancia_p95_localizacion_escala_h3'])  # no es causalidad
+```
+
+### Interpretación de métricas
+
+Si la incertidumbre epistémica es grande, comunicar el DaR con decimales aparenta una precisión que no existe.
+
+### Riesgos de uso
+
+El remuestreo por años ignora el solapamiento entre horizontes y subestima probablemente la dispersión.
+
+### Evaluación y solución
+
+¿Cuál de las dos incertidumbres podría reducirse con más datos del mismo régimen?
+
+<details><summary>Solución</summary>
+
+La epistémica. La aleatoria es parte del proceso dado el conjunto de variables disponible.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash
@@ -275,6 +333,7 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 - [Kendall & Gal (2017), *What Uncertainties Do We Need in Bayesian Deep Learning?*, arXiv:1703.04977](https://arxiv.org/abs/1703.04977) — uso: fuente primaria del mecanismo estudiado
 - OpenAI (2026). *Reasoning models struggle to control their chains of thought, and that's good*. [openai.com/index/reasoning-models-chain-of-thought-controllability](https://openai.com/index/reasoning-models-chain-of-thought-controllability/) — uso: evaluación primaria de monitorizabilidad con las limitaciones de su proxy
 - Anthropic (2026). *A global workspace in language models*. [anthropic.com/research/global-workspace](https://www.anthropic.com/research/global-workspace) — uso: evidencia primaria reciente de intervención causal sobre representaciones internas; no prueba consciencia
+- [Furceri, Giannone, Kisat, Lam & Li (2025), "Debt-at-Risk", IMF Working Paper 25/86. DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001) — uso: investigación aplicada que inspira el ejercicio
 
 <!-- papers:inicio -->
 

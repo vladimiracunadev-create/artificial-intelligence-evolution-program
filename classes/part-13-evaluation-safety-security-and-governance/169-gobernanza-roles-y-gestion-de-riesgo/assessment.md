@@ -13,6 +13,13 @@
 
 - Escribe la condición que suspendería el uso automático del pronóstico y quién la decide.
 
+## 📈 Debt-at-Risk (datos sintéticos)
+
+- ¿Qué registro exigirías antes de permitir que la alerta influya en una decisión?
+- Ejecuta el código de la ampliación y justifica una conclusión que no exceda los datos.
+
+La solución de referencia está en `notebook_solution.ipynb` y en el README.
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

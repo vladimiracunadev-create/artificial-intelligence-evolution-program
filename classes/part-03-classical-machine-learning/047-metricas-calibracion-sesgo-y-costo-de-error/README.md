@@ -234,6 +234,64 @@ qué la AUPRC de `tasa_base` coincide con la prevalencia. (3) Recalibra con vali
 discute por qué no puede anticipar un cambio de prevalencia. Protocolo completo en el
 [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
 
+## 📈 Ampliación Debt-at-Risk: calibrar cuantiles y no confundir DaR con probabilidad de crisis
+
+Ejercicio con deuda **sintética**; no describe países ni reproduce el trabajo del FMI.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Un cuantil está calibrado si la fracción de resultados por debajo coincide con su nivel, también por horizonte y por grupo. La cobertura no basta: un P95 enorme cubre todo y no sirve. La pinball es una regla propia que penaliza ambas cosas (Gneiting y Raftery). **DaR(h) = Q_0,95(d_{t+h} | información en t)** es un nivel de deuda. No es la brecha P95−P50, ni la probabilidad de crisis fiscal, ni la de incumplimiento soberano.
+
+### Explicación matemática
+
+```text
+cobertura = (1/n)·Σ 1[yᵢ < Q̂_0,95(xᵢ)]   (ideal 0,95)
+brecha = Q̂_0,95 − Q̂_0,50
+```
+
+### Ejemplo básico
+
+20 pronósticos y 3 resultados por encima del P95: cobertura 17/20 = 0,85, bajo la nominal.
+
+### Ejemplo profesional
+
+En la semilla 45 a tres años, el modelo de localización y escala cubre alrededor de 0,89 sin cambio de régimen y 0,71 con él; en deuda alta y baja la cobertura difiere.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import debt_risk as dar
+from ai_evolution.labs import run_lab
+from ai_evolution.risk import coverage_below, empirical_quantile, pinball
+
+y = [0] * 17 + [2] * 3
+p95 = [1] * 20
+assert coverage_below(y, p95) == 0.85
+resultado = run_lab('risk_debt', seed=45)['result']
+for nombre, m in resultado['horizontes']['3']['modelos'].items():
+    print(nombre, m['prueba']['cobertura_p95'], m['grupos_prueba'], m['cola_prueba'])
+```
+
+### Interpretación de métricas
+
+Lee cobertura junto a pinball y brecha. El error en el 10 % de mayores aumentos es un diagnóstico condicionado al resultado: no sirve para elegir modelo.
+
+### Riesgos de uso
+
+Observaciones solapadas y de economías con un factor común: hay mucha menos información que filas.
+
+### Evaluación y solución
+
+Si el DaR de un país es 90 %, ¿cuál es su probabilidad de incumplimiento?
+
+<details><summary>Solución</summary>
+
+No se puede deducir: DaR es un cuantil de deuda/PIB. Una probabilidad de crisis o incumplimiento requiere definir ese evento y modelarlo aparte.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash
@@ -299,6 +357,7 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 - [Kleinberg, Mullainathan & Raghavan (2016), "Inherent Trade-Offs in the Fair Determination of Risk Scores". arXiv:1609.05807](https://arxiv.org/abs/1609.05807) — uso: fuente primaria del mecanismo estudiado
 - [Chouldechova (2017), "Fair Prediction with Disparate Impact", *Big Data* 5(2). DOI 10.1089/big.2016.0047](https://doi.org/10.1089/big.2016.0047) — uso: fuente primaria del mecanismo estudiado
 - [scikit-learn User Guide — Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html) — uso: referencia consultada en su fuente original
+- [Furceri, Giannone, Kisat, Lam & Li (2025), "Debt-at-Risk", IMF Working Paper 25/86. DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001) — uso: investigación aplicada que inspira el ejercicio
 
 <!-- papers:inicio -->
 

@@ -184,6 +184,70 @@ sale del rango de entrenamiento. Un árbol predice promedios de hojas ya vistas,
 **no extrapola**. Antes de adoptar un ensamble exige la misma partición temporal, la misma
 métrica, una línea base simple y una estimación de la incertidumbre de la diferencia.
 
+## 📈 Ampliación Debt-at-Risk: bosques y boosting para cuantiles
+
+Ejercicio con deuda **sintética**; no describe países ni reproduce el trabajo del FMI.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Un random forest corriente predice una media. El **bosque cuantílico** (Meinshausen) conserva las observaciones de cada hoja y forma una distribución ponderada. El boosting cuantílico cambia la pérdida por pinball.
+
+### Explicación matemática
+
+```text
+F̂(y | x) = Σᵢ wᵢ(x)·1[Yᵢ ≤ y]
+wᵢ(x) = promedio sobre árboles de 1[i en la hoja de x] / tamaño de la hoja
+```
+
+### Ejemplo básico
+
+Dos árboles con hojas [1, 2, 3, 10] y [2, 2, 4, 5]: cada observación pesa 1/8. La mediana ponderada es 2 y el P95 es 10.
+
+### Ejemplo profesional
+
+En el experimento D el tamaño de hoja y el número de rondas se eligen **solo con validación**. En diez semillas a tres años, ni el bosque ni el boosting dan la menor pinball P95 media: la persistencia, sin variables, queda primera en promedio.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import debt_risk as dar
+from ai_evolution.labs import run_lab
+from ai_evolution.risk import coverage_below, empirical_quantile, pinball
+
+pesos = sorted([(v, 1 / 8) for v in [1, 2, 3, 10, 2, 2, 4, 5]])
+
+def cuantil(q):
+    acumulado = 0
+    for valor, peso in pesos:
+        acumulado += peso  # distribución ponderada de las hojas
+        if acumulado >= q:
+            return valor
+
+assert (cuantil(0.5), cuantil(0.95)) == (2, 10)
+resultado = run_lab('risk_debt', seed=45)['result']
+print(resultado['horizontes']['3']['hiperparametros_elegidos_en_validacion'])
+```
+
+### Interpretación de métricas
+
+La pinball permite comparar modelos para un mismo cuantil; no mezcles cuantiles, horizontes ni tareas.
+
+### Riesgos de uso
+
+Los árboles no extrapolan: por eso se modela el cambio de deuda y se suma el último nivel publicado. Aun así, no predicen cambios mayores que los vistos.
+
+### Evaluación y solución
+
+¿Qué limitación comparten bosque y boosting ante un régimen con aumentos de deuda inéditos?
+
+<details><summary>Solución</summary>
+
+Sus predicciones quedan acotadas por lo aprendido en las hojas; un régimen nuevo puede quedar por encima del P95 predicho.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash
@@ -248,6 +312,8 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 - [Friedman (2001), "Greedy Function Approximation: A Gradient Boosting Machine", *Annals of Statistics* 29(5). DOI 10.1214/aos/1013203451](https://doi.org/10.1214/aos/1013203451) — uso: fuente primaria del mecanismo estudiado
 - [Hastie, Tibshirani, Friedman — *The Elements of Statistical Learning* (2e), cap. 10 (boosting) y 15 (random forests), PDF oficial](https://hastie.su.domains/ElemStatLearn/) — uso: desarrollo extendido del tema
 - [scikit-learn User Guide — Ensembles: bagging, forests, AdaBoost, gradient boosting](https://scikit-learn.org/stable/modules/ensemble.html) — uso: referencia consultada en su fuente original
+- [Meinshausen (2006), "Quantile Regression Forests", *Journal of Machine Learning Research* 7](https://jmlr.org/papers/v7/meinshausen06a.html) — uso: fuente primaria del mecanismo estudiado
+- [Furceri, Giannone, Kisat, Lam & Li (2025), "Debt-at-Risk", IMF Working Paper 25/86. DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001) — uso: investigación aplicada que inspira el ejercicio
 
 <!-- papers:inicio -->
 

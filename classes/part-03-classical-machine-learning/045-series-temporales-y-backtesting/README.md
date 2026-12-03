@@ -222,6 +222,66 @@ y señal casi lineal no hay una razón técnica para ellas.
 reentrenamiento y di qué datos habría tenido disponibles al activarse. Protocolo completo
 en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
 
+## 📈 Ampliación Debt-at-Risk: varios horizontes y variables que llegan tarde
+
+Ejercicio con deuda **sintética**; no describe países ni reproduce el trabajo del FMI.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+Predecir `h` periodos adelante exige un modelo (o un corte) por horizonte. Dos reglas evitan fugas: ningún objetivo de entrenamiento puede ocurrir después del corte, y las variables deben estar **publicadas** en el origen. Los objetivos a varios años se solapan, así que las filas no son independientes.
+
+### Explicación matemática
+
+```text
+fila (t, h): x = (deuda_{t−1}, g_{t−1}, pb_{t−1}, r_t, cf_t),  y = d_{t+h}
+entrenamiento: t + h ≤ T_train
+d_t = d_{t−1}·(1 + r_t)/(1 + g_t) − pb_t + sfa_t
+```
+
+### Ejemplo básico
+
+Con T_train = 39 y h = 5, el último origen utilizable es 34: el origen 35 apunta al año 40.
+
+### Ejemplo profesional
+
+Con deuda 80 %, r = 6 %, g = 4 %, superávit primario 1 y sin ajuste stock-flujo, la deuda siguiente es 80·1,06/1,04 − 1 = 80,54 %.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import debt_risk as dar
+from ai_evolution.labs import run_lab
+from ai_evolution.risk import coverage_below, empirical_quantile, pinball
+
+train, valid, test = dar.split(dar.supervised(45, 5))
+assert max(r['origin'] for r in train) == dar.TRAIN_END - 5  # ningún objetivo cruza el corte
+siguiente = 80 * 1.06 / 1.04 - 1
+assert round(siguiente, 2) == 80.54
+for h, bloque in run_lab('risk_debt', seed=45)['result']['horizontes'].items():
+    m = bloque['modelos']['localizacion_escala']['prueba']
+    print('h', h, m['pinball_p95'], m['cobertura_p95'], m['brecha_p95_p50_media'])
+```
+
+### Interpretación de métricas
+
+A mayor horizonte crecen la brecha P95−P50 y la pinball. No compares la pinball de h=1 con la de h=5 como si fuera la misma tarea.
+
+### Riesgos de uso
+
+Usar deuda o crecimiento del mismo año del origen supone una información que normalmente aún no existe. Las revisiones de datos no se simulan.
+
+### Evaluación y solución
+
+¿Por qué un backtest con la deuda del año t parecería mejor de lo que sería en uso real?
+
+<details><summary>Solución</summary>
+
+Porque entrega al modelo un dato publicado después del momento de decidir: es fuga temporal.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash
@@ -286,6 +346,7 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 - [Bergmeir & Benítez (2012), "On the Use of Cross-validation for Time Series Predictor Evaluation", *Information Sciences*. DOI 10.1016/j.ins.2011.12.028](https://doi.org/10.1016/j.ins.2011.12.028) — uso: fuente primaria del mecanismo estudiado
 - [scikit-learn — TimeSeriesSplit (validación con orden temporal)](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) — uso: referencia consultada en su fuente original
 - [statsmodels — Time Series Analysis (ARIMA, descomposición, ACF/PACF)](https://www.statsmodels.org/stable/tsa.html) — uso: referencia consultada en su fuente original
+- [Furceri, Giannone, Kisat, Lam & Li (2025), "Debt-at-Risk", IMF Working Paper 25/86. DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001) — uso: investigación aplicada que inspira el ejercicio
 
 <!-- papers:inicio -->
 

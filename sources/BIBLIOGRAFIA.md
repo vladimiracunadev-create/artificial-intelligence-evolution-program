@@ -195,8 +195,8 @@ cada parte con el espacio que una clase no tiene.
 
 ## Estado del registro
 
-- Obras registradas: **637** (34 libros, 347 artículos, 40 normas, 216 documentos de referencia).
-- Con localizador resuelto contra su autoridad: **606**; pendientes con motivo declarado: **31**.
+- Obras registradas: **641** (34 libros, 351 artículos, 40 normas, 216 documentos de referencia).
+- Con localizador resuelto contra su autoridad: **609**; pendientes con motivo declarado: **32**.
 - Clases sin bibliografía de apoyo: **0**.
 - Última resolución en red: **2026-12-03** (`python scripts/refresh-sources`).
 

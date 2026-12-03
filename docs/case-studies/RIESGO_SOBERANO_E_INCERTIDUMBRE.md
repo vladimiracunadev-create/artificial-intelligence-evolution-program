@@ -42,7 +42,7 @@ tesis no se incorpora al catálogo de papers fundacionales.
 
 | Clase | Cambio | Temas |
 |---|---|---|
-| 025 | Ampliación conceptual | aprendizaje probabilístico, tipos de incertidumbre |
+| 025 | Ampliación conceptual | aprendizaje probabilístico, tipos de incertidumbre; DaR: distribución y cuantiles |
 | 038 | Ampliación, laboratorio `risk_quantile`, notebooks, evaluación | cuantiles, eventos extremos |
 | 041 | Ampliación | comparación con estimadores simples |
 | 044 | Ampliación | anomalías frente a eventos |
@@ -125,15 +125,154 @@ prevalencia o el rango de las variables, ni la validación anterior ni el interv
 calibrado lo anuncian. Un modelo muy flexible además memoriza ruido (compara train y
 prueba del bosque sin poda).
 
-## 8. Límites
+## 8. Límites de los experimentos A–C
 
 Un proceso generador diseñado a mano decide en buena parte quién gana: aquí es casi lineal
 y eso favorece a la regresión. No hay variables instrumentales, causalidad, retardos de
 publicación, búsqueda de hiperparámetros ni datos reales. Los algoritmos son didácticos,
 no sustitutos de una biblioteca auditada.
 
+## 9. Debt-at-Risk: predicción distribucional de deuda/PIB
+
+> Experimento **D**, añadido a los tres anteriores. Código en
+> [`src/ai_evolution/debt_risk.py`](../../src/ai_evolution/debt_risk.py), motor `risk_debt`.
+> Deuda 100 % sintética. **No reproduce la investigación del FMI.**
+
+### 9.1 Definición y lo que no es
+
+`DaR(h) = Q0,95(deuda/PIB en t+h | información disponible en t)`
+
+| Magnitud | Qué es | ¿Se deduce del DaR? |
+|---|---|---|
+| Percentil 95 de deuda/PIB | un nivel de deuda | es el DaR |
+| Brecha P95−P50 | amplitud de la cola superior | es una resta de dos cuantiles |
+| Probabilidad de crisis fiscal | probabilidad de un evento definido | no: hay que definir y modelar el evento |
+| Probabilidad de incumplimiento soberano | probabilidad de otro evento | no |
+
+### 9.2 Referencia aplicada
+
+Furceri, Giannone, Kisat, Lam y Li (2025), *Debt-at-Risk*, IMF WP/25/86
+([página](https://www.imf.org/en/publications/wp/issues/2025/05/05/debt-at-risk-566595),
+[DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001), consultado el
+2026-12-03 leyendo el texto extraído del PDF; las figuras no se revisaron). Es
+**investigación econométrica aplicada**, no un algoritmo de IA, y no forma parte de los
+papers fundacionales. La página anuncia código de replicación, pero no se pudo acceder a él.
+
+| Aspecto | Trabajo del FMI | Este programa |
+|---|---|---|
+| Datos | anuales 1980–2024; regresiones sobre 90 economías | 20 economías ficticias, 70 años simulados |
+| Modelo | panel de localización-escala por cuantiles vía momentos, con efectos fijos por país | seis modelos didácticos sin efectos fijos |
+| Variables | financieras, políticas y económicas; una por regresión junto a la deuda inicial | cinco variables simuladas, todas juntas |
+| Distribución | t sesgada ajustada a cuantiles; densidades combinadas | cuantiles 50, 90 y 95; reordenamiento si se cruzan |
+| Horizontes | 1 a 5 años (titular: 3) | 1, 3 y 5 |
+| Crisis fiscales | logit, promedio bayesiano de modelos y random forest | no se modelan |
+
+El paper informa para 2027 un DaR global a tres años de 116,6 % del PIB frente a una mediana
+de 97,5 %. Esas cifras son suyas y aquí no se verifican ni se reproducen. El random forest
+del paper se usa para ordenar predictores de crisis, no para estimar el DaR.
+
+### 9.3 Cómo se relaciona con lo demás
+
+| Enfoque | Variable | Qué estima | Relación con el caso |
+|---|---|---|---|
+| Growth-at-Risk (Adrian et al.) | crecimiento | cola **inferior** | experimento B |
+| Debt-at-Risk (Furceri et al.) | deuda/PIB | cola **superior** | experimento D |
+| Spread soberano | precio de financiarse | nivel o cambio del spread | experimento A, con un índice sintético |
+| Fragilidad bancaria | estado del sistema bancario | variable explicativa o medida de riesgo | el índice sintético de A–C |
+| Modelo estadístico | — | supuestos explícitos, pocos parámetros | persistencia, lineal, cuantílica, localización-escala |
+| Modelo de ML | — | forma flexible aprendida de datos | bosque y boosting cuantílicos |
+
+La variable `debt` del panel de los experimentos A–C es un índice sin unidades: **no** es
+deuda/PIB y no se reutiliza aquí.
+
+### 9.4 Generador sintético
+
+`debt_panel(semilla, regime_change)`: unidades en % anual o % del PIB. La deuda sigue
+`d_t = d_{t−1}(1+r_t)/(1+g_t) − pb_t + sfa_t` (piso de 1). Un factor común mueve las
+condiciones financieras; condiciones restrictivas elevan la varianza del crecimiento y la
+probabilidad de un salto positivo del ajuste stock-flujo; el balance primario reacciona a la
+deuda. Desde el año 52, después de validación, suben tasas y saltos y cae el crecimiento.
+Los coeficientes están en el código y son una elección de diseño, no una calibración.
+
+### 9.5 Protocolo
+
+| Campo | Decisión |
+|---|---|
+| Hipótesis | un modelo flexible reduce la pinball P95 frente a modelos simples |
+| Información en t | tasa y condiciones en t; deuda, crecimiento y balance de t−1 (un año de retardo) |
+| Objetivo | deuda en t+h; se ajusta el cambio respecto de la última deuda publicada |
+| Cortes | entrenamiento: año objetivo ≤ 39; validación: origen > 39 y objetivo ≤ 51; prueba: origen > 51 |
+| Referencias | persistencia y lineal de varianza constante, fijadas de antemano |
+| Selección | tamaño de hoja (10, 30) y rondas (15, 45) con pinball media de validación |
+| Métricas | pinball P50/P90/P95, cobertura, brecha, cruce, grupos de deuda, cola, economías no vistas |
+
+No se simulan revisiones de datos. Las filas se solapan entre horizontes y comparten choques.
+
+### 9.6 Resultados (semilla 45, prueba, h = 3)
+
+| Modelo | Pinball P50 | Pinball P95 | Cobertura P95 | Brecha P95−P50 | Cruce previo |
+|---|---:|---:|---:|---:|---:|
+| persistencia | 8,75 | 3,85 | 0,70 | 22,3 | 0 % |
+| lineal_varianza_constante | 6,69 | 3,94 | 0,66 | 15,8 | 0 % |
+| regresion_cuantilica | 7,03 | 3,23 | 0,65 | 17,4 | 0 % |
+| localizacion_escala | 6,79 | 2,98 | 0,71 | 18,0 | 0 % |
+| bosque_cuantilico | 7,02 | 3,23 | 0,74 | 18,4 | 0 % |
+| boosting_cuantilico | 6,97 | 4,09 | 0,62 | 15,1 | 11 % |
+
+Por horizonte, pinball P95 / cobertura del modelo de localización-escala: h=1, 1,28 / 0,86;
+h=3, 2,98 / 0,71; h=5, 7,15 / 0,53.
+
+**Régimen (h = 3).** Sin el cambio simulado las coberturas van de 0,85 a 0,89; con él, de
+0,62 a 0,74. Incluso sin cambio quedan bajo 0,95.
+
+**Grupos.** En localización-escala la cobertura es 0,75 con deuda baja y 0,67 con deuda alta.
+
+**Extremos.** En el 10 % de mayores aumentos observados, entre 87 % y 100 % de los casos
+supera el P95 según el modelo. Es un diagnóstico condicionado al resultado, no un criterio
+de selección.
+
+**Economías no vistas.** Excluir 5 de 20 del ajuste casi no cambia la pinball P95 de los
+modelos simples: en este generador las economías comparten la misma ley.
+
+**Incertidumbre epistémica.** Ancho medio del IC 90 % del P95 por remuestreo de años: 5,8
+puntos (localización-escala).
+
+**Explicabilidad.** Barajar las condiciones financieras es lo que más empeora la pinball P95
+(+1,30), seguido del crecimiento (+0,51). Describe al modelo; no identifica causas.
+
+### 9.7 Diez semillas (1–10, h = 3)
+
+| Modelo | Pinball P95 media | Cobertura P95 (mín–máx) | Semillas ganadas |
+|---|---:|---|---:|
+| persistencia | 1,72 | 0,73–0,99 | 3 |
+| lineal_varianza_constante | 1,77 | 0,72–0,94 | 2 |
+| regresion_cuantilica | 1,95 | 0,66–0,89 | 1 |
+| localizacion_escala | 1,80 | 0,70–0,90 | 2 |
+| bosque_cuantilico | 1,80 | 0,74–0,92 | 1 |
+| boosting_cuantilico | 1,92 | 0,69–0,91 | 1 |
+
+**Hipótesis no sostenida.** El mejor modelo en la semilla 45 no lo es en promedio, y la
+persistencia, sin variables, tiene la menor pérdida media. `multi_seed_summary()` repite los
+cuatro modelos simples; para los seis, recorre las semillas con `fit_all`.
+
+### 9.8 Límites y decisiones automatizadas
+
+Todo orden entre modelos depende del generador. Remuestrear años no corrige el solapamiento.
+No hay efectos fijos, densidad completa, inferencia sobre diferencias de pérdida ni modelo de
+crisis. Una regla automática sobre un P95 mal calibrado omite casos o activa alertas falsas y
+puede cambiar la conducta que predice: el uso admisible aquí es pedir revisión humana.
+
 ## Fuentes
 
 - Koenker y Bassett (1978): [DOI 10.2307/1913643](https://doi.org/10.2307/1913643)
 - Adrian, Boyarchenko y Giannone (2019): [DOI 10.1257/aer.20161923](https://doi.org/10.1257/aer.20161923)
 - Gneiting y Raftery (2007): [DOI 10.1198/016214506000001437](https://doi.org/10.1198/016214506000001437)
+- Furceri et al. (2025): [DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001)
+- Machado y Santos Silva (2019): [DOI 10.1016/j.jeconom.2019.04.009](https://doi.org/10.1016/j.jeconom.2019.04.009)
+- Chernozhukov, Fernández-Val y Galichon (2010): [DOI 10.3982/ECTA7880](https://doi.org/10.3982/ECTA7880)
+- Meinshausen (2006): [Quantile Regression Forests, JMLR 7](https://jmlr.org/papers/v7/meinshausen06a.html)
+
+Las clases 025, 038, 041, 045, 047, 154, 167 y 169 tienen además una ampliación
+Debt-at-Risk con teoría, matemática, ejemplos, código, métricas, riesgos, evaluación y
+solución en README, evaluación y los tres notebooks. Las clases 044 y 149 no se tocaron:
+DaR no les añade una brecha (un cuantil no es una anomalía; la trazabilidad ya está cubierta).

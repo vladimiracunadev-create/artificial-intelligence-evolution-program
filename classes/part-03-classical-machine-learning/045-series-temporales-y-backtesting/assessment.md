@@ -14,6 +14,13 @@
 - Señala la fuga de información del experimento y cómo la detectarías sin ver el código.
 - ¿Por qué un modelo con poco error dentro de muestra falla tras un cambio de régimen?
 
+## 📈 Debt-at-Risk (datos sintéticos)
+
+- ¿Por qué un backtest con la deuda del año t parecería mejor de lo que sería en uso real?
+- Ejecuta el código de la ampliación y justifica una conclusión que no exceda los datos.
+
+La solución de referencia está en `notebook_solution.ipynb` y en el README.
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

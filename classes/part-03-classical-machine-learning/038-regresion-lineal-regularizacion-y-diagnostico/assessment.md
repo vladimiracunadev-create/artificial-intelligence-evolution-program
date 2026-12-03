@@ -14,6 +14,13 @@
 - ¿Qué minimiza la pérdida pinball y por qué no se compara con el RMSE de otra tarea?
 - Un modelo tiene menor pinball y peor cobertura. ¿Qué concluyes y qué pedirías?
 
+## 📈 Debt-at-Risk (datos sintéticos)
+
+- ¿Por qué corregir el cruce no demuestra que el P95 esté bien estimado?
+- Ejecuta el código de la ampliación y justifica una conclusión que no exceda los datos.
+
+La solución de referencia está en `notebook_solution.ipynb` y en el README.
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

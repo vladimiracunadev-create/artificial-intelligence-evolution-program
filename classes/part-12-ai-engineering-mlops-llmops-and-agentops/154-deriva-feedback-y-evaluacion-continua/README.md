@@ -180,6 +180,62 @@ es un factor común y persistente observado durante pocos trimestres. El PSI es 
 para investigar, no un diagnóstico. La deriva de concepto solo se confirma cuando llegan
 las etiquetas, con el retraso que eso implica.
 
+## 📈 Ampliación Debt-at-Risk: cuánto pierde la cola ante un cambio de régimen
+
+Ejercicio con deuda **sintética**; no describe países ni reproduce el trabajo del FMI.
+Detalle en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
+### Fundamento teórico
+
+El generador permite un **contrafactual**: mismos números aleatorios con y sin cambio de régimen. Así la caída de cobertura se atribuye al cambio simulado, cosa que con datos reales no se puede hacer.
+
+### Explicación matemática
+
+```text
+Δ cobertura = cobertura_con_cambio − cobertura_sin_cambio
+```
+
+### Ejemplo básico
+
+Cobertura 0,89 sin cambio y 0,71 con cambio: Δ = −0,18.
+
+### Ejemplo profesional
+
+Monitoreo: registrar cada pronóstico con su fecha de vencimiento y calcular cobertura cuando llega el dato. A cinco años la señal llega cinco años tarde; hay que vigilar también las entradas.
+
+### Código comentado
+
+```python
+import json
+from ai_evolution import debt_risk as dar
+from ai_evolution.labs import run_lab
+from ai_evolution.risk import coverage_below, empirical_quantile, pinball
+
+resultado = run_lab('risk_debt', seed=45)['result']
+for nombre, v in resultado['sensibilidad_al_regimen_h3'].items():
+    delta = v['cobertura_p95_con_cambio'] - v['cobertura_p95_sin_cambio']
+    assert delta < 0
+    print(nombre, round(delta, 4))
+```
+
+### Interpretación de métricas
+
+Una caída en todos los modelos indica un problema que cambiar de algoritmo no resuelve.
+
+### Riesgos de uso
+
+La magnitud depende del cambio que se diseñó en el generador.
+
+### Evaluación y solución
+
+¿Por qué no basta esperar a medir cobertura en un modelo a cinco años?
+
+<details><summary>Solución</summary>
+
+El resultado tarda cinco años; se necesitan señales adelantadas como cambios en las entradas y revisiones de supuestos.
+
+</details>
+
 ## 🧪 Laboratorio
 
 ```bash
@@ -243,6 +299,7 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 - [Huyen, *Designing Machine Learning Systems* — cap. de distribution shifts y monitoreo](https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/) — uso: referencia consultada en su fuente original
 - [Breck et al. (2017), "The ML Test Score", IEEE Big Data — tests de monitoreo](https://research.google/pubs/pub46555/) — uso: referencia consultada en su fuente original
 - [Google, "Rules of Machine Learning" — reglas de monitoreo (parte III)](https://developers.google.com/machine-learning/guides/rules-of-ml) — uso: referencia consultada en su fuente original
+- [Furceri, Giannone, Kisat, Lam & Li (2025), "Debt-at-Risk", IMF Working Paper 25/86. DOI 10.5089/9798229010122.001](https://doi.org/10.5089/9798229010122.001) — uso: investigación aplicada que inspira el ejercicio
 
 <!-- papers:inicio -->
 
