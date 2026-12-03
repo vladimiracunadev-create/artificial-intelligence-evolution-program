@@ -191,6 +191,14 @@ periódica, y conectar la salida (riesgo residual, incidentes) con el cumplimien
 167) y la respuesta a incidentes (clase 171). Esta clase solo establece el marco y una decisión de
 despliegue trabajada a mano.
 
+## 🤖 Riesgo de automatizar una decisión a partir de un pronóstico
+
+Un umbral convierte una probabilidad en acción. En el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md), el costo medio por caso
+pasa de 0,1 en validación a
+0,5 en prueba al cambiar el régimen. Antes de automatizar:
+define quién fija los costos, quién puede anular la salida, qué deriva suspende el modelo
+y cómo se corrige un daño. Una clasificación no es una política.
+
 ## 🧪 Laboratorio
 
 ```bash

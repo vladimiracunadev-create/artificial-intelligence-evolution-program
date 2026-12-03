@@ -10,5 +10,5 @@ sys.path.insert(0, str(ROOT / "src"))
 from ai_evolution.labs import run_lab
 
 if __name__ == "__main__":
-    result = run_lab("evaluation", seed=47)
+    result = run_lab("risk_tension", seed=47)
     print(json.dumps(result, ensure_ascii=False, indent=2))

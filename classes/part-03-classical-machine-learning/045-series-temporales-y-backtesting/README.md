@@ -5,7 +5,7 @@
 
 **Parte:** 03 — Machine learning clásico  
 **Nivel:** intermedio · **Horas estimadas:** 6  
-**Laboratorio:** `ml` · **Estado:** `EXECUTABLE_CORE`
+**Laboratorio:** `risk_point` · **Estado:** `EXECUTABLE_CORE`
 
 ## 🎯 Propósito
 
@@ -174,13 +174,61 @@ divergen, hubo fuga o el régimen cambió), manejo de datos que llegan tarde o s
 decisiones de inventario/capacidad, y detección de cambios de régimen (una pandemia
 invalida el histórico: saber CUÁNDO tirar datos es tan importante como modelarlos).
 
+## 🌐 Ampliación: predicción temporal bajo incertidumbre y cambio de régimen
+
+**Contexto.** Las competiciones M (la M4 reunió 100 000 series) mostraron que la
+complejidad no garantiza mejor pronóstico. Aquí se reproduce la pregunta, no sus
+resultados: ¿qué aporta un ensamble frente a una regresión con rezagos?
+
+**Concepto y matemática.** Una fila en `t` solo usa información conocida en `t`; el
+objetivo es `spread_(t+1)`. Un intervalo *conforme* toma como radio el cuantil 90 % de
+`|y − ŷ|` en validación. Su garantía supone que los datos son intercambiables; en una
+serie con cambio de régimen ese supuesto se rompe.
+
+**Ejemplo simple.** Si en validación el 90 % de los errores absolutos es ≤ 0,5, para
+`ŷ = 3` se publica `[2,5 ; 3,5]`. Nada obliga a que en el futuro siga cubriendo 90 %.
+
+**Experimento** (tarea A, semilla 45, panel sintético de 8 economías; el proceso generador
+es mayormente lineal y cambia de coeficientes al empezar la prueba):
+
+| Modelo | MAE train | MAE validación | MAE prueba | RMSE prueba |
+|---|---:|---:|---:|---:|
+| persistencia | 0,2796 | 0,3479 | 0,3053 | 0,4408 |
+| lineal_con_rezagos | 0,2232 | 0,2687 | 0,4405 | 0,5557 |
+| random_forest | 0,2238 | 0,3971 | 0,8794 | 1,1072 |
+| gradient_boosting | 0,2318 | 0,3566 | 0,7488 | 0,9582 |
+| bosque_sin_poda | 0,1025 | 0,3531 | 0,7949 | 1,0061 |
+
+| Auditoría | Resultado |
+|---|---|
+| IC 90 % de MAE(boosting) − MAE(lineal), bootstrap por trimestres | [0.2536, 0.366] |
+| Cobertura del intervalo conforme 90 %: validación → prueba | 0,9 → 0,6875 |
+| MAE de prueba sin fuga → con fuga deliberada | 0,4405 → 0,0 |
+| Random forest: MAE con split aleatorio → temporal | 0,3035 → 0,8794 |
+| Economía excluida del ajuste: rango de MAE en validación | 0,171 – 0,3866 |
+| Coeficiente de fragilidad: train → prueba | 0,2083 → 0,4978 |
+| Escenario extremo (spread 8,419): lineal / forest | 7,3335 / 4,136 |
+
+**Comparación crítica.** Los ensambles no superan a la regresión: el mecanismo simulado es
+casi lineal y los árboles no extrapolan fuera del rango visto (mira el escenario extremo).
+El bosque sin poda tiene el menor error de entrenamiento y no el de prueba: sobreajuste.
+En prueba, la regresión llega a perder contra la persistencia porque la relación cambió.
+La fuga deja el MAE en cero porque un modelo lineal puede despejar el futuro de la media
+que lo contiene. No se usan redes neuronales: con unos cientos de filas, cinco variables
+y señal casi lineal no hay una razón técnica para ellas.
+
+**Ejercicios.** (1) Explica por qué `temporal_split` corta por la fecha del objetivo.
+(2) Sustituye la fuga por un rezago legítimo y compara. (3) Propón una regla de
+reentrenamiento y di qué datos habría tenido disponibles al activarse. Protocolo completo
+en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
 ## 🧪 Laboratorio
 
 ```bash
 python lab.py
 ```
 
-El laboratorio llama a `ai_evolution.labs.run_lab("ml")`. Esta
+El laboratorio llama a `ai_evolution.labs.run_lab("risk_point")`. Esta
 decisión evita una implementación divergente por clase: cada una conserva un entrypoint
 propio, pero los motores didácticos se prueban como una biblioteca común.
 
@@ -232,6 +280,7 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 
 ## 🔗 Referencias
 
+- [Valenzuela (2026) — Fragilidad bancaria, riesgo de cola del crecimiento y spread soberano en economías emergentes (repositorio de tesis; caso aplicado econométrico)](https://github.com/mauriciovalenzuela742/Financial-fragility-tail-risk-and-sovereign-spread-in-emerging-economies) — uso: referencia consultada en su fuente original
 - [Hyndman & Athanasopoulos — *Forecasting: Principles and Practice* (3e), libro completo gratuito en línea](https://otexts.com/fpp3/) — uso: referencia consultada en su fuente original
 - [Box, Jenkins, Reinsel & Ljung — *Time Series Analysis: Forecasting and Control* (5e, 2015). DOI 10.1002/9781118619193 (edición 4e)](https://doi.org/10.1002/9781118619193) — uso: fuente primaria del mecanismo estudiado
 - [Bergmeir & Benítez (2012), "On the Use of Cross-validation for Time Series Predictor Evaluation", *Information Sciences*. DOI 10.1016/j.ins.2011.12.028](https://doi.org/10.1016/j.ins.2011.12.028) — uso: fuente primaria del mecanismo estudiado

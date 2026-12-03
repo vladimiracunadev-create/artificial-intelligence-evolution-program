@@ -9,6 +9,11 @@
 4. Identifica una afirmación permitida y una afirmación exagerada sobre el resultado.
 5. Propón una prueba negativa o un caso límite.
 
+## 🌫️ Predicción bajo incertidumbre
+
+- Señala la fuga de información del experimento y cómo la detectarías sin ver el código.
+- ¿Por qué un modelo con poco error dentro de muestra falla tras un cambio de régimen?
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

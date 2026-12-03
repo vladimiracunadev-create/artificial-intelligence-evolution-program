@@ -169,6 +169,14 @@ sistema más preciso), explicación por alarma (qué features dispararon el scor
 acelerar el triage) y métricas de negocio — fraude evitado por hora de analista — además
 de las métricas de la clase rara.
 
+## 🔔 Anomalía no es episodio de tensión
+
+El [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md) puntúa el cambio de spread con un z robusto (mediana y MAD aprendidas solo
+en entrenamiento) y lo evalúa contra la etiqueta de tensión del trimestre siguiente: AUROC
+0,6475, por debajo de la logística supervisada. Un
+detector responde «¿es raro?»; la tarea de negocio puede preguntar otra cosa. Eventos
+extremos persistentes dejan de parecer anómalos aunque sigan siendo graves.
+
 ## 🧪 Laboratorio
 
 ```bash

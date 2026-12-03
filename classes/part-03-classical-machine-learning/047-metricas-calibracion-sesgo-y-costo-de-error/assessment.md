@@ -9,6 +9,11 @@
 4. Identifica una afirmación permitida y una afirmación exagerada sobre el resultado.
 5. Propón una prueba negativa o un caso límite.
 
+## 🌫️ Predicción bajo incertidumbre
+
+- ¿Por qué un AUROC alto no demuestra alerta temprana? Usa la línea base de inicios.
+- Distingue discriminación de calibración con dos métricas del laboratorio.
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

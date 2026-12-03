@@ -4,7 +4,7 @@ title: Regresión lineal, regularización y diagnóstico
 part: '03'
 level: intermedio
 estimated_hours: 6
-lab_kind: ml
+lab_kind: risk_quantile
 keywords:
 - regresión
 - L1

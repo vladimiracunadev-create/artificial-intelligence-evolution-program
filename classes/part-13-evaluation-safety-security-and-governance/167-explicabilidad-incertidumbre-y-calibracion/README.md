@@ -201,6 +201,15 @@ alto impacto con la advertencia de que explican el modelo y no la causa, disting
 epistémica para alimentar la abstención (clase 168), y auditar que las explicaciones no filtren PII
 ni induzcan gaming. Esta clase solo cubre los conceptos y el cálculo manual del ECE.
 
+## 🧭 Interpretación, incertidumbre y sensibilidad en predicción tabular
+
+El [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md) muestra tres lecturas que no deben confundirse: la **importancia por
+permutación** (qué usa el modelo; con variables correlacionadas puede repartir mal y nunca
+prueba causalidad), el **intervalo conforme** (cobertura
+0,9 en validación y 0,6875 en prueba
+para un nominal de 0,9) y el **escenario extremo** (fuera del soporte, lineal y árboles dan
+respuestas muy distintas y los datos no permiten arbitrar).
+
 ## 🧪 Laboratorio
 
 ```bash

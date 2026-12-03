@@ -73,3 +73,9 @@ datasets:
   source: https://github.com/hendrycks/test
   license: MIT declarada por el repositorio; revisar derechos de cada fuente de preguntas
   use: evaluación de conocimiento y límites de benchmarks
+- id: synthetic-risk-panel
+  name: Panel sintético de riesgo (8 economías ficticias)
+  domain: tabular-temporal
+  source: src/ai_evolution/risk.py
+  license: generado por el código del repositorio (MIT); no contiene datos de terceros
+  use: predicción puntual, cuantiles, calibración, fuga temporal y deriva

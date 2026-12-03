@@ -9,3 +9,10 @@
 - Datos sensibles requieren base legal, minimización y controles.
 
 Consulta `datasets/catalog.yaml`.
+
+## Datos sintéticos por diseño
+
+La política anterior prohíbe sustituir en silencio una descarga fallida. Otra cosa es un
+panel sintético **declarado**: `ai_evolution.risk.synthetic_panel(semilla)` genera el del
+[caso de riesgo e incertidumbre](case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md). No se
+guarda ningún archivo: la semilla y el código lo reproducen.

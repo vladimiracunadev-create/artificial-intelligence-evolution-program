@@ -134,6 +134,15 @@ flowchart TD
 
 El laboratorio manipula una conjunta diminuta y perfectamente conocida. En un sistema real: (1) la conjunta nunca se conoce — se estima desde datos con error de muestreo; (2) la enumeración es inviable a partir de decenas de variables y se necesitan modelos gráficos o inferencia aproximada; (3) las probabilidades deben *calibrarse* (que un 0.7 declarado acierte ~70 % de las veces) y monitorearse ante deriva de datos; (4) la salida probabilística exige una capa de decisión con costos explícitos y revisión humana proporcional al riesgo.
 
+## 🌫️ De la creencia a la predicción bajo incertidumbre
+
+Predecir es entregar una distribución o un resumen de ella: la media, un cuantil o la
+probabilidad de un evento. Cada resumen es una tarea distinta, con su propia pérdida
+(cuadrática, *pinball*, Brier), y sus números no se comparan entre sí. La incertidumbre
+**aleatoria** es el ruido del proceso; la **epistémica** viene de datos o supuestos
+insuficientes y crece ante un cambio de régimen que el entrenamiento no vio. Las clases
+038, 045 y 047 desarrollan las tres tareas sobre un mismo panel sintético ([caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md)).
+
 ## 🧪 Laboratorio
 
 ```bash

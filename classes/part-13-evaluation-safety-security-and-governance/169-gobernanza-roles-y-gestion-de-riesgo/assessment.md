@@ -9,6 +9,10 @@
 4. Identifica una afirmación permitida y una afirmación exagerada sobre el resultado.
 5. Propón una prueba negativa o un caso límite.
 
+## 🌫️ Predicción bajo incertidumbre
+
+- Escribe la condición que suspendería el uso automático del pronóstico y quién la decide.
+
 ## 🏆 Reto verificable
 
 Amplía el resultado del laboratorio con una clave `student_extension` que incluya:

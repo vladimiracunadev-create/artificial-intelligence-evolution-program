@@ -675,7 +675,7 @@
           "number": 38,
           "title": "Regresión lineal, regularización y diagnóstico",
           "path": "classes/part-03-classical-machine-learning/038-regresion-lineal-regularizacion-y-diagnostico",
-          "lab_kind": "ml",
+          "lab_kind": "risk_quantile",
           "keywords": [
             "regresión",
             "L1",
@@ -683,7 +683,7 @@
             "residuos"
           ],
           "estimated_hours": 6,
-          "summary": "Estudia regresión lineal, regularización y diagnóstico mediante un laboratorio ml reproducible, evidencia estructurada y análisis de límites.",
+          "summary": "Estudia regresión lineal, regularización y diagnóstico mediante un laboratorio risk_quantile reproducible, evidencia estructurada y análisis de límites.",
           "status": "EXECUTABLE_CORE",
           "maturity": "stable"
         },
@@ -794,7 +794,7 @@
           "number": 45,
           "title": "Series temporales y backtesting",
           "path": "classes/part-03-classical-machine-learning/045-series-temporales-y-backtesting",
-          "lab_kind": "ml",
+          "lab_kind": "risk_point",
           "keywords": [
             "series",
             "ventana",
@@ -802,7 +802,7 @@
             "forecasting"
           ],
           "estimated_hours": 6,
-          "summary": "Estudia series temporales y backtesting mediante un laboratorio ml reproducible, evidencia estructurada y análisis de límites.",
+          "summary": "Estudia series temporales y backtesting mediante un laboratorio risk_point reproducible, evidencia estructurada y análisis de límites.",
           "status": "EXECUTABLE_CORE",
           "maturity": "stable"
         },
@@ -828,7 +828,7 @@
           "number": 47,
           "title": "Métricas, calibración, sesgo y costo de error",
           "path": "classes/part-03-classical-machine-learning/047-metricas-calibracion-sesgo-y-costo-de-error",
-          "lab_kind": "evaluation",
+          "lab_kind": "risk_tension",
           "keywords": [
             "métricas",
             "calibración",
@@ -836,7 +836,7 @@
             "costo"
           ],
           "estimated_hours": 6,
-          "summary": "Estudia métricas, calibración, sesgo y costo de error mediante un laboratorio evaluation reproducible, evidencia estructurada y análisis de límites.",
+          "summary": "Estudia métricas, calibración, sesgo y costo de error mediante un laboratorio risk_tension reproducible, evidencia estructurada y análisis de límites.",
           "status": "EXECUTABLE_CORE",
           "maturity": "stable"
         },

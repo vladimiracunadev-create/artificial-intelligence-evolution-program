@@ -167,6 +167,13 @@ de almacenamiento real. La disciplina que no se automatiza se pierde: los campos
 pipeline no registra automáticamente acaban vacíos, por eso el tracking se integra en el
 código de entrenamiento, no en la memoria del equipo.
 
+## 🔬 Reproducibilidad de un experimento predictivo
+
+El [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md) fija semilla, generador, cortes temporales y métricas en código. Repetir la
+semilla reproduce el resultado; **cambiarla** muestra cuánto depende la conclusión de la
+muestra. Registra ambas cosas. Reproducible no significa válido: un experimento con fuga
+de información también se reproduce perfectamente.
+
 ## 🧪 Laboratorio
 
 ```bash

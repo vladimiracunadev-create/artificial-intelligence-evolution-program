@@ -21,6 +21,15 @@ Este proyecto sigue Versionado Semántico y conserva hechos históricos.
 
 ## Sin publicar
 
+### Predicción, riesgo e incertidumbre
+
+- Tres experimentos reproducibles sobre un panel sintético (predicción puntual, cuantil
+  extremo y episodios de tensión) con los motores `risk_point`, `risk_quantile` y
+  `risk_tension` en las clases 045, 038 y 047, sin dependencias nuevas.
+- Ampliaciones en las clases 025, 041, 044, 149, 154, 167 y 169 y un caso de estudio que
+  separa lo usado en la tesis econométrica de referencia de lo añadido por el programa.
+- Actualizadas las acciones de GitHub y el rango de `pypdf` propuestos por Dependabot.
+
 ### Actualización tecnológica y de privacidad — 2026-10-05
 
 - El programa pasa a **184 clases y 552 notebooks de clase**. La nueva clase 183

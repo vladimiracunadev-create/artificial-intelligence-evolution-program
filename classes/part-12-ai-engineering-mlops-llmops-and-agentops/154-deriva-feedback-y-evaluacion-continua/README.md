@@ -168,6 +168,18 @@ con qué presupuesto de etiquetado continuo y qué autoridad para disparar el
 reentrenamiento. El costo real del sistema no es calcular PSI: es mantener el bucle de
 etiquetas vivo.
 
+## 📉 Deriva de datos y deriva de concepto en un modelo predictivo
+
+En el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md) (semilla 45), el PSI del spread entre entrenamiento y prueba es
+1,8969 (deriva de datos) y el coeficiente de
+fragilidad pasa de 0,2083 a
+0,4978 (cambia la relación: *concept drift*).
+El PSI del riesgo global también es alto
+(1,6829) aunque su generador **no** cambia:
+es un factor común y persistente observado durante pocos trimestres. El PSI es una alarma
+para investigar, no un diagnóstico. La deriva de concepto solo se confirma cuando llegan
+las etiquetas, con el retraso que eso implica.
+
 ## 🧪 Laboratorio
 
 ```bash

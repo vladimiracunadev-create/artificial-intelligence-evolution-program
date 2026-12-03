@@ -391,3 +391,12 @@ mapa completo, con su correspondencia clase a clase, está en la
   legado ([clase 178](../classes/part-14-frontier-research-and-capstones/178-ia-para-programacion-y-modernizacion/README.md)).
 - **World model:** modelo interno del entorno que permite simular antes de actuar
   ([clase 174](../classes/part-14-frontier-research-and-capstones/174-world-models-y-simulacion-interna/README.md)).
+
+## Predicción bajo incertidumbre
+
+- **Pérdida pinball:** pérdida asimétrica que se minimiza en un cuantil.
+- **Cobertura:** frecuencia con que la realidad cae donde el modelo dijo que caería.
+- **Calibración:** coincidencia entre probabilidades predichas y frecuencias observadas.
+- **Intervalo conforme:** intervalo calibrado con errores de un bloque aparte; su garantía exige intercambiabilidad.
+- **Fuga de información:** usar al entrenar o predecir algo que no estaba disponible en ese momento.
+- **Deriva de concepto:** cambio en la relación entre entradas y objetivo.

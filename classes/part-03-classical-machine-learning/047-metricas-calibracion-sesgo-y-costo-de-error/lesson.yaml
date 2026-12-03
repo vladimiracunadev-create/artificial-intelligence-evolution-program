@@ -4,7 +4,7 @@ title: Métricas, calibración, sesgo y costo de error
 part: '03'
 level: intermedio
 estimated_hours: 6
-lab_kind: evaluation
+lab_kind: risk_tension
 keywords:
 - métricas
 - calibración

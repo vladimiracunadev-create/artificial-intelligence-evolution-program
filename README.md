@@ -38,6 +38,7 @@ agentes, multiagentes, robótica, MLOps, seguridad y frontera.**
 [📕 PDFs](docs/pdf/) ·
 [🏗️ Arquitectura](docs/ARCHITECTURE.md) ·
 [🧭 Caso MEDVi y empresa AI-native](docs/case-studies/MEDVI_AI_NATIVE.md) ·
+[🌫️ Caso riesgo e incertidumbre](docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md) ·
 [🗺️ Roadmap](ROADMAP.md) ·
 [🤝 Contribuir](CONTRIBUTING.md) ·
 [🔐 Seguridad](SECURITY.md) ·
@@ -67,7 +68,7 @@ agentes, multiagentes, robótica, MLOps, seguridad y frontera.**
 | Currículo | ✅ 184/184 clases documentadas |
 | Papers | ✅ 148 fichas de 18 secciones + 156 notebooks + 148 motores + 5 anexos + un PDF por paper + enlaces de vuelta en 171 clases |
 | Notebooks | ✅ 184 recorridos + 184 estudiantes + 184 soluciones |
-| Laboratorios | ✅ 184 entrypoints que reutilizan 27 motores de clase; las siete superficies rápidas tienen motor específico |
+| Laboratorios | ✅ 184 entrypoints que reutilizan 30 motores de clase; las siete superficies rápidas tienen motor específico |
 | Datasets | ✅ catálogo de fuentes públicas reales; sin fallback sintético silencioso |
 | Bibliografía | ✅ cada clase declara su bibliografía de apoyo —libro, edición y localizador— desde [`sources/bibliography.json`](sources/bibliography.json); lo que no resuelve queda marcado con motivo |
 | CLI | ✅ `ai-evolution catalog`, `run`, `validate`, `frontier`, `progress`, `papers`, `paper`, `paper-lab` |
@@ -550,6 +551,7 @@ la [guía para contribuir](docs/LICENSING_GUIDE.md) y la
 [🌐 Sitio de estudio](https://vladimiracunadev-create.github.io/artificial-intelligence-evolution-program/) ·
 [📖 Glosario](docs/GLOSSARY.md) ·
 [🧭 Caso MEDVi y empresa AI-native](docs/case-studies/MEDVI_AI_NATIVE.md) ·
+[🌫️ Caso riesgo e incertidumbre](docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md) ·
 [📕 Programa completo en PDF](docs/pdf/programa-completo.pdf) ·
 [🗺️ Roadmap](ROADMAP.md)
 

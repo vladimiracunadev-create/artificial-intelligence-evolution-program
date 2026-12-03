@@ -5,7 +5,7 @@
 
 **Parte:** 03 — Machine learning clásico  
 **Nivel:** intermedio · **Horas estimadas:** 6  
-**Laboratorio:** `evaluation` · **Estado:** `EXECUTABLE_CORE`
+**Laboratorio:** `risk_tension` · **Estado:** `EXECUTABLE_CORE`
 
 ## 🎯 Propósito
 
@@ -191,13 +191,56 @@ decisiones (modelo + umbral + versión de datos) por cada predicción servida �
 trazabilidad, ni la auditoría de equidad ni la explicación de un caso individual son
 posibles.
 
+## 🚨 Ampliación: episodios extremos, calibración y la trampa de la alerta temprana
+
+**Contexto.** Brier (1950) propuso evaluar probabilidades, no solo etiquetas; Gneiting y
+Raftery (2007) formalizaron las reglas de puntuación *propias*. Ordenar bien (AUROC) y
+estar calibrado son propiedades distintas.
+
+**Concepto y matemática.** `Brier = media (p − y)²`; `ECE = Σ_bin (n_bin/n)·|p̄ − ȳ|`.
+La línea base de la AUPRC es la prevalencia, no 0,5. Con costos `c_FN` y `c_FP` y
+probabilidades calibradas, el umbral teórico es `c_FP / (c_FP + c_FN)` (1/6 si es 5:1).
+
+**Ejemplo simple.** Predecir siempre 0,02 cuando el evento ocurre el 2 % de las veces da
+buen Brier y AUROC 0,5: está calibrado y no discrimina nada.
+
+**Experimento** (tarea C, semilla 47; tensión = spread del próximo trimestre sobre el
+percentil 85 de su economía, fijado **solo** con entrenamiento). Prevalencia: validación
+0,025, prueba
+0,5625.
+
+| Modelo | AUROC prueba | AUPRC prueba | Brier validación | Brier prueba | ECE prueba |
+|---|---:|---:|---:|---:|---:|
+| tasa_base | 0,5 | 0,5625 | 0,0406 | 0,4142 | 0,41 |
+| ya_en_tension | 0,9175 | 0,9144 | 0,0437 | 0,0875 | 0,0875 |
+| logistica | 0,9862 | 0,992 | 0,0286 | 0,0912 | 0,1163 |
+| random_forest | 0,9833 | 0,9895 | 0,0316 | 0,0983 | 0,1539 |
+
+**¿Es alerta temprana?** No está demostrado. La regla `ya_en_tension` ya discrimina
+mucho porque los episodios persisten. Restringiendo a economías que hoy **no** están en
+tensión (78 casos, 11 positivos), la logística logra AUROC
+0,9145 y la mera cercanía al umbral 0,8507.
+Con tan pocos positivos, un solo régimen simulado y un horizonte de un trimestre, la
+diferencia no autoriza hablar de alerta temprana.
+
+**Decisión.** El umbral elegido en validación (0,3)
+costaba 0,1 por caso y en prueba cuesta
+0,5. La anomalía no supervisada (z robusto del cambio de
+spread, clase 044) logra AUROC 0,6475: detectar algo
+raro no es lo mismo que predecir tensión.
+
+**Ejercicios.** (1) Calcula el Brier de `p = [0,9; 0,2]`, `y = [1; 0]`. (2) Explica por
+qué la AUPRC de `tasa_base` coincide con la prevalencia. (3) Recalibra con validación y
+discute por qué no puede anticipar un cambio de prevalencia. Protocolo completo en el
+[caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
 ## 🧪 Laboratorio
 
 ```bash
 python lab.py
 ```
 
-El laboratorio llama a `ai_evolution.labs.run_lab("evaluation")`. Esta
+El laboratorio llama a `ai_evolution.labs.run_lab("risk_tension")`. Esta
 decisión evita una implementación divergente por clase: cada una conserva un entrypoint
 propio, pero los motores didácticos se prueban como una biblioteca común.
 
@@ -249,6 +292,7 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 
 ## 🔗 Referencias
 
+- [Gneiting & Raftery (2007), "Strictly Proper Scoring Rules, Prediction, and Estimation", *JASA*. DOI 10.1198/016214506000001437](https://doi.org/10.1198/016214506000001437) — uso: fuente primaria del mecanismo estudiado
 - [Hastie, Tibshirani, Friedman — *The Elements of Statistical Learning* (2e), cap. 7 "Model Assessment and Selection", PDF oficial](https://hastie.su.domains/ElemStatLearn/) — uso: desarrollo extendido del tema
 - [Brier (1950), "Verification of Forecasts Expressed in Terms of Probability", *Monthly Weather Review*. DOI 10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2](https://doi.org/10.1175/1520-0493%281950%29078%3C0001:VOFEIT%3E2.0.CO;2) — uso: fuente primaria del mecanismo estudiado
 - [Hardt, Price & Srebro (2016), "Equality of Opportunity in Supervised Learning", NeurIPS. arXiv:1610.02413](https://arxiv.org/abs/1610.02413) — uso: fuente primaria del mecanismo estudiado

@@ -176,6 +176,14 @@ costo de inferencia (500 árboles × profundidad 12 tienen latencia y memoria re
 monitoreo de drift: el ensemble extrapola constante fuera del rango visto, igual que sus
 árboles.
 
+## ⚖️ Cuándo un ensamble no gana
+
+En la tarea A del [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md), random forest y gradient boosting obtienen más error de
+prueba que una regresión con rezagos: el mecanismo simulado es casi lineal y la prueba
+sale del rango de entrenamiento. Un árbol predice promedios de hojas ya vistas, así que
+**no extrapola**. Antes de adoptar un ensamble exige la misma partición temporal, la misma
+métrica, una línea base simple y una estimación de la incertidumbre de la diferencia.
+
 ## 🧪 Laboratorio
 
 ```bash

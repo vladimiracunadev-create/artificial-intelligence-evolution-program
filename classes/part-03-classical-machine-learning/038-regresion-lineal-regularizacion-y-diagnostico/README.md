@@ -5,7 +5,7 @@
 
 **Parte:** 03 — Machine learning clásico  
 **Nivel:** intermedio · **Horas estimadas:** 6  
-**Laboratorio:** `ml` · **Estado:** `EXECUTABLE_CORE`
+**Laboratorio:** `risk_quantile` · **Estado:** `EXECUTABLE_CORE`
 
 ## 🎯 Propósito
 
@@ -174,13 +174,56 @@ monitoreo de drift de las features en producción (un modelo lineal extrapola li
 fuera del rango visto, y lo hace en silencio), y la documentación de las transformaciones
 exactas para reproducir la predicción en el sistema de serving.
 
+## 🎯 Ampliación: predecir un cuantil, no solo la media
+
+**Contexto.** Koenker y Bassett (1978) generalizaron la regresión para estimar cuantiles
+condicionales. Adrian, Boyarchenko y Giannone (2019) la usaron para describir la cola baja
+del crecimiento futuro (*Growth-at-Risk*). Es **estadística y econometría**, no IA; aquí
+sirve de línea base que cualquier método de ML debe justificar superar.
+
+**Concepto y matemática.** La pérdida cuadrática se minimiza en la media; la pérdida
+*pinball* se minimiza en el cuantil `q`:
+
+```text
+L_q(y, ŷ) = q·(y − ŷ)         si y ≥ ŷ
+          = (1 − q)·(ŷ − y)   si y < ŷ
+cobertura = fracción de observaciones con y < ŷ     (ideal: q)
+```
+
+**Ejemplo simple.** Con `q = 0,05`, `ŷ = −1` y `y = −2`, la pérdida es `0,95 · 1 = 0,95`.
+Con `y = 0` es `0,05 · 1 = 0,05`: quedar por encima del cuantil cuesta mucho menos.
+
+**Implementación.** [`ai_evolution/risk.py`](../../../src/ai_evolution/risk.py):
+`fit_quantile` (mínimos cuadrados reponderados) y `fit_boosting(quantile=q)`.
+
+**Experimento** (tarea B, semilla 38, datos sintéticos; entrenamiento hasta t=59,
+validación hasta t=79, prueba posterior con cambio de régimen):
+
+| Modelo | Pinball validación | Cobertura validación | Pinball prueba | Cobertura prueba |
+|---|---:|---:|---:|---:|
+| cuantil_historico | 0,0867 | 0,025 | 0,1048 | 0,0375 |
+| regresion_cuantilica | 0,0706 | 0,0375 | 0,0985 | 0,0063 |
+| boosting_cuantilico | 0,0692 | 0,0625 | 0,0969 | 0,0125 |
+
+**Interpretación crítica.** En prueba solo se esperan 8,0
+observaciones bajo el cuantil. Un pinball menor no implica mejor cobertura: léelos juntos.
+En diez semillas de control no hubo un ganador estable entre la regresión cuantílica y el
+boosting. El coeficiente de fragilidad sobre la media es
+-0,3184 y sobre el cuantil
+-0,4727: la fragilidad simulada afecta más a la cola
+que al centro. Es una asociación del modelo, no un efecto causal.
+
+**Ejercicios.** (1) Calcula la pinball de `y = [−2, 0, 1]` con `ŷ = −1` y `q = 0,05`.
+(2) Repite con `q = 0,5` y relaciónala con el MAE. (3) Ejecuta el experimento con tres
+semillas y explica por qué cambia la cobertura. Protocolo completo en el [caso de riesgo e incertidumbre](../../../docs/case-studies/RIESGO_SOBERANO_E_INCERTIDUMBRE.md).
+
 ## 🧪 Laboratorio
 
 ```bash
 python lab.py
 ```
 
-El laboratorio llama a `ai_evolution.labs.run_lab("ml")`. Esta
+El laboratorio llama a `ai_evolution.labs.run_lab("risk_quantile")`. Esta
 decisión evita una implementación divergente por clase: cada una conserva un entrypoint
 propio, pero los motores didácticos se prueban como una biblioteca común.
 
@@ -232,6 +275,8 @@ Revisa las especializaciones enlazadas en el README raíz y la ruta siguiente.
 
 ## 🔗 Referencias
 
+- [Koenker & Bassett (1978), "Regression Quantiles", *Econometrica*. DOI 10.2307/1913643](https://doi.org/10.2307/1913643) — uso: fuente primaria del mecanismo estudiado
+- [Adrian, Boyarchenko & Giannone (2019), "Vulnerable Growth", *American Economic Review*. DOI 10.1257/aer.20161923](https://doi.org/10.1257/aer.20161923) — uso: fuente primaria del mecanismo estudiado
 - [James, Witten, Hastie, Tibshirani — *An Introduction to Statistical Learning* (2e), cap. 3 (regresión lineal) y 6 (regularización), PDF oficial](https://www.statlearning.com/) — uso: desarrollo extendido del tema
 - [Hastie, Tibshirani, Friedman — *The Elements of Statistical Learning* (2e), cap. 3 "Linear Methods for Regression", PDF oficial](https://hastie.su.domains/ElemStatLearn/) — uso: desarrollo extendido del tema
 - [Tibshirani (1996), "Regression Shrinkage and Selection via the Lasso", JRSS B. DOI 10.1111/j.2517-6161.1996.tb02080.x](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x) — uso: fuente primaria del mecanismo estudiado

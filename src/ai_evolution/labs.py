@@ -6,6 +6,7 @@ industriales ni entrenamientos a gran escala.
 """
 from __future__ import annotations
 
+import copy
 import json
 import hashlib
 import hmac
@@ -14,6 +15,8 @@ import random
 from collections import Counter, deque
 from dataclasses import dataclass
 from typing import Any, Callable
+
+from . import risk
 
 
 def _base(kind: str, seed: int, result: Any, evidence: list[str], limitations: list[str]) -> dict[str, Any]:
@@ -797,12 +800,76 @@ def _capstone(seed: int) -> dict[str, Any]:
     )
 
 
+def _risk_point(seed: int) -> dict[str, Any]:
+    result = copy.deepcopy(risk.point_forecast_experiment(seed))
+    test = {name: block["prueba"]["mae"] for name, block in result["modelos"].items()}
+    coverage = result["intervalo_conforme"]["cobertura_prueba"]
+    return _base(
+        "risk_point",
+        seed,
+        result,
+        [
+            f"MAE de prueba: lineal {test['lineal_con_rezagos']}, boosting {test['gradient_boosting']}, "
+            f"persistencia {test['persistencia']}.",
+            f"Intervalo nominal 90 %: cobertura observada en prueba {coverage}.",
+        ],
+        [
+            "Panel sintético: no describe países, mercados ni investigaciones reales.",
+            "Una sola semilla y un solo cambio de régimen simulado no ordenan algoritmos en general.",
+            "La importancia por permutación describe al modelo, no identifica causas.",
+        ],
+    )
+
+
+def _risk_quantile(seed: int) -> dict[str, Any]:
+    result = copy.deepcopy(risk.quantile_experiment(seed))
+    test = {name: block["prueba"] for name, block in result["modelos"].items()}
+    return _base(
+        "risk_quantile",
+        seed,
+        result,
+        [
+            "Pinball de prueba: " + ", ".join(f"{n} {v['pinball']}" for n, v in test.items()) + ".",
+            f"Cobertura de prueba (ideal {result['q']}): "
+            + ", ".join(f"{n} {v['cobertura']}" for n, v in test.items()) + ".",
+        ],
+        [
+            "Se esperan muy pocos eventos de cola en prueba: la cobertura tiene mucha varianza.",
+            "Datos sintéticos; no es una estimación de Growth-at-Risk de ninguna economía.",
+        ],
+    )
+
+
+def _risk_tension(seed: int) -> dict[str, Any]:
+    result = copy.deepcopy(risk.tension_experiment(seed))
+    onset = result["solo_inicios_de_episodio_prueba"]
+    shift = {block: result["modelos"]["logistica"][block]["prevalencia"] for block in ("validacion", "prueba")}
+    return _base(
+        "risk_tension",
+        seed,
+        result,
+        [
+            f"Prevalencia de tensión: validación {shift['validacion']}, prueba {shift['prueba']}.",
+            f"Inicios de episodio: AUROC logística {onset['auroc_logistica']}, "
+            f"cercanía al umbral {onset['auroc_cercania_al_umbral']}.",
+        ],
+        [
+            "Clasificar bien no demuestra capacidad de alerta temprana.",
+            "El umbral de decisión depende de costos supuestos y no autoriza decisiones automáticas.",
+            "Datos sintéticos.",
+        ],
+    )
+
+
 RUNNERS: dict[str, Callable[[int], dict[str, Any]]] = {
     "search": _search,
     "logic": _logic,
     "probability": _probability,
     "optimization": _optimization,
     "ml": _ml,
+    "risk_point": _risk_point,
+    "risk_quantile": _risk_quantile,
+    "risk_tension": _risk_tension,
     "neural": _neural,
     "attention": _attention,
     "perception": _perception,
