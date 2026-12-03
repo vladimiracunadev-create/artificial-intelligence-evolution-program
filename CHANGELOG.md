@@ -29,6 +29,7 @@ Este proyecto sigue Versionado Semántico y conserva hechos históricos.
 - Ampliaciones en las clases 025, 038, 041, 045, 047, 154, 167 y 169 (README, evaluación y
   tres notebooks) y sección propia en el caso de riesgo.
 - Corregidos textos de los notebooks 038 y 047 que describían su laboratorio anterior.
+- La verificación del APK espera ahora las 199 páginas de clases (184 clases y 15 índices).
 
 ### Predicción, riesgo e incertidumbre
 

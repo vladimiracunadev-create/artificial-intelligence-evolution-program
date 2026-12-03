@@ -46,8 +46,8 @@ jobs:
           test -s "$APK"
           COUNT=$(unzip -l "$APK" "assets/public/classes/*.html" | grep -c '\.html' || true)
           echo "Paginas HTML dentro del APK: $COUNT"
-          if [ "$COUNT" -ne 198 ]; then
-            echo "ERROR: el APK no contiene las 198 paginas de clases"
+          if [ "$COUNT" -ne 199 ]; then
+            echo "ERROR: el APK no contiene las 199 paginas de clases"
             exit 1
           fi
       - name: Renombrar el APK con su version y firmar checksum
